@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>생산계획 12월 월간 관리 웹</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .grid-wrap {
+      overflow-x: auto;
+      max-height: 62vh;
+      overflow-y: auto;
+    }
+    table.excel-table {
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    table.excel-table th,
+    table.excel-table td {
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 4px 6px;
+      white-space: nowrap;
+    }
+    table.excel-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 600;
+    }
+    table.excel-table thead tr.wd-row th {
+      top: 26px;
+      background: #f8fafc;
+      font-weight: 500;
+      color: #64748b;
+    }
+    .sticky-col-1 { position: sticky; left: 0; z-index: 15; min-width: 96px; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+    .sticky-col-2 { position: sticky; left: 96px; z-index: 15; min-width: 50px; max-width: 50px; }
+    .sticky-col-3 { position: sticky; left: 146px; z-index: 15; min-width: 152px; max-width: 152px; overflow: hidden; text-overflow: ellipsis; }
+    .sticky-col-4 { position: sticky; left: 298px; z-index: 15; min-width: 72px; max-width: 72px; }
+    .sticky-col-5 { position: sticky; left: 370px; z-index: 15; min-width: 82px; max-width: 82px; border-right: 2px solid #cbd5e1 !important; }
+    thead .sticky-col-1, thead .sticky-col-2, thead .sticky-col-3, thead .sticky-col-4, thead .sticky-col-5 {
+      z-index: 30 !important;
+      background: #e2e8f0 !important;
+    }
+    .cell-neg {
+      background-color: #ffe4e6 !important;
+      color: #be123c !important;
+      font-weight: 600;
+    }
+    .cell-sum-col {
+      background-color: #ecfdf5 !important;
+      color: #065f46;
+      font-weight: 600;
+    }
+    .cell-selected {
+      box-shadow: inset 0 0 0 2px #2563eb !important;
+      z-index: 18;
+    }
+    .cell-filled {
+      background-color: #eff6ff !important;
+      color: #1e40af;
+      font-weight: 500;
+    }
+    .row-inv td:not(.cell-neg):not(.cell-sum-col) {
+      background-color: #f8fafc;
+      color: #475569;
+    }
+    .row-inv .sticky-col-1, .row-inv .sticky-col-2, .row-inv .sticky-col-3, .row-inv .sticky-col-4, .row-inv .sticky-col-5 {
+      background-color: #f1f5f9;
+    }
+    .row-plan td:not(.cell-neg):not(.cell-sum-col):not(.cell-filled) {
+      background-color: #eef2ff;
+      color: #3730a3;
+    }
+    .row-plan .sticky-col-1, .row-plan .sticky-col-2, .row-plan .sticky-col-3, .row-plan .sticky-col-4, .row-plan .sticky-col-5 {
+      background-color: #e0e7ff !important;
+      color: #312e81;
+      font-weight: 600;
+    }
+    .row-normal .sticky-col-1, .row-normal .sticky-col-2, .row-normal .sticky-col-3, .row-normal .sticky-col-4, .row-normal .sticky-col-5 {
+      background-color: #ffffff;
+    }
+    .cell-init-edit {
+      background-color: #fffbeb !important;
+      padding: 2px 4px !important;
+    }
+    .init-input {
+      width: 100%;
+      box-sizing: border-box;
+      text-align: right;
+      font-size: 12px;
+      font-weight: 600;
+      color: #92400e;
+      background-color: #ffffff;
+      border: 1px solid #f59e0b;
+      border-radius: 4px;
+      padding: 2px 5px;
+      outline: none;
+    }
+    .init-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+    .day-inline-input {
+      width: 62px;
+      min-width: 54px;
+      box-sizing: border-box;
+      text-align: right;
+      font-size: 12px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 1px 3px;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+      color: inherit;
+    }
+    .day-inline-input:hover {
+      border-color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.75);
+    }
+    .day-inline-input:focus {
+      border-color: #2563eb;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+    .cell-init-na {
+      color: #cbd5e1 !important;
+      text-align: center !important;
+      cursor: default;
+    }
+    table.excel-table input[type=number]::-webkit-inner-spin-button,
+    table.excel-table input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    table.excel-table input[type=number] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+    .tab-active { background-color: #0f172a; color: #ffffff; }
+    .tab-inactive { background-color: #ffffff; color: #475569; border: 1px solid #cbd5e1; }
+    .tab-inactive:hover { background-color: #f1f5f9; color: #0f172a; }
+    .wd-sat { color: #2563eb !important; background-color: #eff6ff !important; }
+    .wd-sun { color: #dc2626 !important; background-color: #fef2f2 !important; }
+    .today-col { background-color: #fef9c3 !important; color: #854d0e !important; }
+    @media (max-width: 768px) {
+      .sticky-col-4, .sticky-col-5 { position: static; }
+      .sticky-col-1 { min-width: 76px; max-width: 76px; }
+      .sticky-col-2 { left: 76px; min-width: 42px; max-width: 42px; }
+      .sticky-col-3 { left: 118px; min-width: 118px; max-width: 118px; border-right: 2px solid #cbd5e1 !important; }
+    }
+
+    #authGate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #authGate.is-unlocked {
+      display: none !important;
+    }
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Initial PIN Lock Gate (Default: 1234) -->
+  <div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm p-6 space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold text-sm shrink-0">PIN</div>
+        <div>
+          <h2 id="authTitle" class="text-base font-bold text-slate-900">생산계획 관리 잠금</h2>
+          <p class="text-xs text-slate-500">초기 비밀번호는 <span class="font-semibold text-slate-700">1234</span> 입니다.</p>
+        </div>
+      </div>
+
+      <form id="authForm" class="space-y-3" autocomplete="off">
+        <div>
+          <label for="authPinInput" class="block text-xs font-medium text-slate-700 mb-1">비밀번호 입력</label>
+          <input id="authPinInput" type="password" inputmode="numeric" maxlength="20" placeholder="비밀번호 (초기: 1234)"
+            class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20" required />
+        </div>
+        <p id="authError" class="hidden text-xs text-rose-600 font-medium">비밀번호가 일치하지 않습니다.</p>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">잠금 해제</button>
+      </form>
+
+      <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+        <button id="togglePassChangeBtn" type="button" class="hover:text-slate-900 underline">비밀번호 변경</button>
+        <button id="resetDefaultPinBtn" type="button" class="hover:text-rose-600 underline">초기화(1234)</button>
+      </div>
+
+      <div id="passChangePanel" class="hidden pt-3 border-t border-slate-200 space-y-2.5">
+        <div class="text-xs font-semibold text-slate-800">새 비밀번호 설정</div>
+        <input id="newPinInput" type="password" inputmode="numeric" maxlength="20" placeholder="새 비밀번호 (4자리 이상 권장)"
+          class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-blue-600" />
+        <input id="confirmPinInput" type="password" inputmode="numeric" maxlength="20" placeholder="새 비밀번호 확인"
+          class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:border-blue-600" />
+        <button id="saveNewPinBtn" type="button" class="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">비밀번호 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-full mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-sm shrink-0">12</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">생산계획 <span id="hdrMonthLabel">2026년 12월</span> 월간 관리</h1>
+          <p class="text-xs text-slate-500">1일~말일 한 달 기준 자동 요일 · 실시간 합계 &amp; 재고 자동 계산</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1">
+          <label for="monthPicker" class="text-xs font-medium text-slate-600">대상 월</label>
+          <input id="monthPicker" type="month" value="2026-12" class="text-xs font-semibold text-slate-900 bg-transparent outline-none cursor-pointer" />
+        </div>
+        <nav id="tabBar" class="flex flex-wrap items-center gap-1.5">
+          <button data-tab="overview" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition tab-active">월간 요약</button>
+          <button data-tab="위아생산" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition tab-inactive">위아생산</button>
+          <button data-tab="이튼생산" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition tab-inactive">이튼생산</button>
+          <button data-tab="구보다" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition tab-inactive">구보다</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-full w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs px-4 py-2.5 rounded-lg shadow-lg"></div>
+
+    <!-- OVERVIEW -->
+    <section id="viewOverview" class="space-y-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">대상 기간</div>
+          <div class="mt-1 text-xl sm:text-2xl font-bold text-slate-900" id="ovPeriodText">2026-12</div>
+          <div class="mt-1 text-xs text-slate-500" id="ovDaysText">1일 ~ 31일 (31일간)</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">등록 기종</div>
+          <div class="mt-1 text-xl sm:text-2xl font-bold text-slate-900" id="ovModelTotal">25개</div>
+          <div class="mt-1 text-xs text-slate-500" id="ovModelBreakdown">위아 8 · 이튼 9 · 구보다 8</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">이번 달 입력 셀</div>
+          <div class="mt-1 text-xl sm:text-2xl font-bold text-blue-600" id="ovInputCnt">0</div>
+          <div class="mt-1 text-xs text-slate-500">계획·입고·실적·납품 입력 건수</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">마이너스 재고 경고</div>
+          <div class="mt-1 text-xl sm:text-2xl font-bold text-rose-600" id="ovNegCnt">0</div>
+          <div class="mt-1 text-xs text-slate-500">초기재고·실적 기반 자동 계산</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <h2 class="text-sm font-semibold text-slate-900 mb-1">고객사별 월간 시트 바로가기</h2>
+          <p class="text-xs text-slate-500 mb-3">클릭하면 해당 고객사의 1일~말일 생산계획 입력 표로 이동합니다.</p>
+          <div id="ovSheetCards" class="space-y-2.5"></div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <h2 class="text-sm font-semibold text-slate-900 mb-1">고객사별 월간 합계 비교</h2>
+          <p class="text-xs text-slate-500 mb-3">입력된 입고 · 실적 · 납품 총량 요약</p>
+          <div class="relative h-64">
+            <canvas id="ovChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHEET VIEW -->
+    <section id="viewSheet" class="hidden space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-3 sm:p-4 shadow-sm flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="modelFilter" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm bg-white text-slate-800 font-medium"></select>
+          <button id="manageModelsBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">기종 추가·수정·삭제</button>
+          <input id="itemSearch" type="text" placeholder="항목 검색 (예: 재고, 납품, 소재)" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs sm:text-sm w-44 sm:w-52" />
+          <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer select-none px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-200">
+            <input id="onlyNegToggle" type="checkbox" class="rounded text-rose-600" />
+            <span>마이너스 재고만</span>
+          </label>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="loadSeedBtn" class="hidden px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 hover:bg-blue-700 text-white transition">엑셀 기존 12월 실적 불러오기</button>
+          <button id="clearMonthBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 transition">이번 달 입력 초기화</button>
+          <button id="exportCsvBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white transition">CSV 다운로드</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+          <div>
+            <h2 id="trendTitle" class="text-sm font-semibold text-slate-900">기종별 월간 추이</h2>
+            <p class="text-xs text-slate-500">초기재고(E열)와 1일~말일 수량을 클릭해 입력하면 합계·재고·차트가 자동 갱신됩니다.</p>
+          </div>
+          <div id="quickStats" class="flex flex-wrap gap-2 text-xs"></div>
+        </div>
+        <div class="relative h-60">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 text-slate-100 rounded-lg px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
+        <span id="cellInspector">숫자 바로 입력(자동 저장·재계산) · Tab/방향키 이동 · Ctrl+V 엑셀 붙여넣기 · 더블클릭 항목명 수정</span>
+        <span class="text-slate-400">범례: <span class="text-blue-300 font-semibold">파랑=입력값</span> · <span class="text-rose-300 font-semibold">분홍=마이너스</span> · <span class="text-yellow-300 font-semibold">노랑=오늘(22일)</span></span>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="grid-wrap">
+          <table class="excel-table w-max min-w-full">
+            <thead id="excelThead"></thead>
+            <tbody id="excelTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Model Management Modal -->
+  <div id="modelModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-900"><span id="modalSheetName"></span> 기종 관리</h3>
+          <p class="text-xs text-slate-500">기종을 추가, 수정(이름/SHIFT), 삭제할 수 있으며 변경 사항은 자동 저장됩니다.</p>
+        </div>
+        <button id="closeModelModalBtn" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-2">&times;</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+        <!-- Add New Model -->
+        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-4 space-y-3">
+          <div class="text-xs font-bold text-indigo-900">새 기종 추가</div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input id="newModelName" type="text" placeholder="기종명 (예: NEW SHAFT)" class="sm:col-span-5 border border-indigo-200 rounded-lg px-3 py-1.5 text-xs bg-white outline-none focus:border-indigo-500" />
+            <input id="newModelShift" type="number" placeholder="SHIFT/CAPA (선택)" class="sm:col-span-3 border border-indigo-200 rounded-lg px-3 py-1.5 text-xs bg-white outline-none focus:border-indigo-500" />
+            <select id="newModelTemplate" class="sm:col-span-4 border border-indigo-200 rounded-lg px-2 py-1.5 text-xs bg-white outline-none focus:border-indigo-500">
+              <option value="basic">기본형 (계획·입고·실적·납품·재고)</option>
+              <option value="mach">가공·조립형 (선삭·드릴보링·납품)</option>
+              <option value="defect">불량관리 포함형 (입고·불량·실적)</option>
+            </select>
+          </div>
+          <div class="flex justify-end">
+            <button id="addModelConfirmBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">+ 기종 추가</button>
+          </div>
+        </div>
+
+        <!-- Existing Models List -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-bold text-slate-700">등록된 기종 목록</div>
+            <button id="restoreModelsBtn" type="button" class="text-[11px] text-slate-500 hover:text-rose-600 underline">기본 기종 목록 복원</button>
+          </div>
+          <div id="modelListContainer" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden"></div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button id="doneModelModalBtn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition">완료</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer (Sheet) Management Modal -->
+  <div id="sheetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">고객사(시트) 추가 · 수정 · 삭제</h3>
+          <p class="text-xs text-slate-500">상단 탭의 고객사 시트를 자유롭게 추가하거나 이름을 변경·삭제할 수 있습니다.</p>
+        </div>
+        <button id="closeSheetModalBtn" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-2">&times;</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
+        <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3.5 space-y-2">
+          <div class="text-xs font-bold text-emerald-900">새 고객사 추가</div>
+          <div class="flex items-center gap-2">
+            <input id="newSheetName" type="text" placeholder="고객사명 (예: 현대모비스)" class="flex-1 min-w-0 border border-emerald-200 rounded-lg px-3 py-1.5 text-xs bg-white outline-none focus:border-emerald-500" />
+            <button id="addSheetConfirmBtn" type="button" class="shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">+ 추가</button>
+          </div>
+          <input id="newSheetFirstModel" type="text" placeholder="첫 번째 기본 기종명 (선택, 비우면 '신규기종 1')" class="w-full border border-emerald-200 rounded-lg px-3 py-1.5 text-xs bg-white outline-none focus:border-emerald-500" />
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-slate-700">등록된 고객사 목록</div>
+          <div id="sheetListContainer" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden"></div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button id="doneSheetModalBtn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition">완료</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"templates":[{"name":"위아생산","models":[{"name":"C1UX CASE","rows":[{"row":4,"item":"소재 입고","shift":null,"isInv":false,"initInv":0},{"row":5,"item":"소재 재고 (수식)","shift":null,"isInv":true,"initInv":1460.0},{"row":6,"item":"보링구삭 실적 (입력)","shift":260,"isInv":false,"initInv":0},{"row":7,"item":"보링완성 잔량 (수식)","shift":null,"isInv":true,"initInv":0},{"row":8,"item":"납품","shift":null,"isInv":false,"initInv":0},{"row":9,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":62.0}]},{"name":"RAM 1500","rows":[{"row":10,"item":"소재입고","shift":null,"isInv":false,"initInv":0},{"row":11,"item":"소재 재고 (수식)","shift":null,"isInv":true,"initInv":0},{"row":12,"item":"보링 실적 (입력)","shift":70,"isInv":false,"initInv":0},{"row":13,"item":"납품","shift":null,"isInv":false,"initInv":0},{"row":14,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":669.0}]},{"name":"C1UX SHAFT","rows":[{"row":15,"item":"소재입고","shift":null,"isInv":false,"initInv":0},{"row":16,"item":"소재 재고 (수식)","shift":null,"isInv":true,"initInv":0},{"row":17,"item":"선삭 실적 (입력)","shift":100,"isInv":false,"initInv":0},{"row":18,"item":"기어세퍼 실적 (입력)","shift":130,"isInv":false,"initInv":0},{"row":19,"item":"납품","shift":null,"isInv":false,"initInv":0},{"row":20,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":0.0}]},{"name":"E2 SHAFT","rows":[{"row":21,"item":"소재입고","shift":null,"isInv":false,"initInv":0},{"row":22,"item":"기어세퍼 실적","shift":80,"isInv":false,"initInv":0},{"row":23,"item":"납품","shift":null,"isInv":false,"initInv":0},{"row":24,"item":"완성재고","shift":null,"isInv":true,"initInv":0}]},{"name":"SX2 완성","rows":[{"row":25,"item":"소재입고","shift":null,"isInv":false,"initInv":0},{"row":26,"item":"소재 재고 (수식)","shift":null,"isInv":true,"initInv":341.0},{"row":27,"item":"선삭 실적 (입력)","shift":75,"isInv":false,"initInv":0},{"row":28,"item":"보링구삭 실적 (입력)","shift":75,"isInv":false,"initInv":0},{"row":29,"item":"납품","shift":null,"isInv":false,"initInv":0},{"row":30,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":765.0}]},{"name":"FWD 완성","rows":[{"row":31,"item":"소재입고","shift":null,"isInv":false,"initInv":0},{"row":32,"item":"소재 재고 (수식)","shift":null,"isInv":true,"initInv":1217.0},{"row":33,"item":"선삭 실적 (입력)","shift":75,"isInv":false,"initInv":0},{"row":34,"item":"보링구삭 실적 (입력)","shift":90,"isInv":false,"initInv":0},{"row":35,"item":"납품","shift":null,"isInv":false,"initInv":0},{"row":36,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":422.0}]},{"name":"AWD 완성","rows":[{"row":37,"item":"소재입고","shift":null,"isInv":false,"initInv":0},{"row":38,"item":"소재 재고 (수식)","shift":null,"isInv":true,"initInv":1337.0},{"row":39,"item":"선삭 실적 (입력)","shift":75,"isInv":false,"initInv":0},{"row":40,"item":"보링구삭 실적 (입력)","shift":85,"isInv":false,"initInv":0},{"row":41,"item":"납품","shift":null,"isInv":false,"initInv":0},{"row":42,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":890.0}]},{"name":"M6CF3","rows":[{"row":43,"item":"소재입고","shift":null,"isInv":false,"initInv":0},{"row":44,"item":"실적","shift":null,"isInv":false,"initInv":0},{"row":45,"item":"납품","shift":null,"isInv":false,"initInv":0},{"row":46,"item":"완성재고","shift":null,"isInv":true,"initInv":0}]}]},{"name":"이튼생산","models":[{"name":"HR PE","rows":[{"row":4,"item":"원소재 입고 (입력)","shift":null,"isInv":false,"initInv":0},{"row":5,"item":"원소재불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":6,"item":"원소재 재고 (수식)","shift":null,"isInv":true,"initInv":233.0},{"row":7,"item":"선삭실적 (입력)","shift":85,"isInv":false,"initInv":0},{"row":8,"item":"선삭불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":9,"item":"선삭완성 재고 (수식)","shift":null,"isInv":true,"initInv":122.0},{"row":10,"item":"드릴완료 입고 (입력)","shift":90,"isInv":false,"initInv":0},{"row":11,"item":"드릴불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":12,"item":"드릴완성 재고 (수식)","shift":null,"isInv":true,"initInv":480.0},{"row":13,"item":"보링측면실적 (입력)","shift":180,"isInv":false,"initInv":0},{"row":14,"item":"보링,측면 불량실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":15,"item":"납품 (입력)","shift":null,"isInv":false,"initInv":0},{"row":16,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":866.0}]},{"name":"PU","rows":[{"row":18,"item":"원소재 입고 (입력)","shift":null,"isInv":false,"initInv":0},{"row":19,"item":"원소재불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":20,"item":"원소재 재고 (수식)","shift":null,"isInv":true,"initInv":295.0},{"row":21,"item":"선삭실적 (입력)","shift":85,"isInv":false,"initInv":0},{"row":22,"item":"선삭불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":23,"item":"선삭완성 재고 (수식)","shift":null,"isInv":true,"initInv":554.0},{"row":24,"item":"드릴완료 입고 (입력)","shift":90,"isInv":false,"initInv":0},{"row":25,"item":"드릴불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":26,"item":"드릴완성 재고 (수식)","shift":null,"isInv":true,"initInv":574.0},{"row":27,"item":"보링측면실적 (입력)","shift":180,"isInv":false,"initInv":0},{"row":28,"item":"보링,측면 불량실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":29,"item":"납품 (입력)","shift":null,"isInv":false,"initInv":0},{"row":30,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":121.0}]},{"name":"M&M","rows":[{"row":32,"item":"원소재 입고 (입력)","shift":null,"isInv":false,"initInv":0},{"row":33,"item":"원소재불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":34,"item":"원소재 재고 (수식)","shift":null,"isInv":true,"initInv":0},{"row":35,"item":"선삭실적 (입력)","shift":85,"isInv":false,"initInv":0},{"row":36,"item":"선삭불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":37,"item":"선삭완성 재고 (수식)","shift":null,"isInv":true,"initInv":0},{"row":38,"item":"드릴완료 입고 (입력)","shift":90,"isInv":false,"initInv":0},{"row":39,"item":"드릴불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":40,"item":"드릴완성 재고 (수식)","shift":null,"isInv":true,"initInv":0},{"row":41,"item":"보링측면실적 (입력)","shift":180,"isInv":false,"initInv":0},{"row":42,"item":"보링,측면 불량실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":43,"item":"납품 (입력)","shift":null,"isInv":false,"initInv":0},{"row":44,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":0.0}]},{"name":"SK81","rows":[{"row":46,"item":"원소재 입고 (입력)","shift":null,"isInv":false,"initInv":0},{"row":47,"item":"원소재불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":48,"item":"원소재 재고 (수식)","shift":null,"isInv":true,"initInv":259.0},{"row":49,"item":"선삭실적 (입력)","shift":85,"isInv":false,"initInv":0},{"row":50,"item":"선삭불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":51,"item":"선삭완성 재고 (수식)","shift":null,"isInv":true,"initInv":218.0},{"row":52,"item":"드릴완료 입고 (입력)","shift":90,"isInv":false,"initInv":0},{"row":53,"item":"드릴불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":54,"item":"드릴완성 재고 (수식)","shift":null,"isInv":true,"initInv":243.0},{"row":55,"item":"보링측면실적 (입력)","shift":180,"isInv":false,"initInv":0},{"row":56,"item":"보링,측면 불량실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":57,"item":"납품 (입력)","shift":null,"isInv":false,"initInv":0},{"row":58,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":145.0}]},{"name":"Q100","rows":[{"row":60,"item":"원소재 입고 (입력)","shift":null,"isInv":false,"initInv":0},{"row":61,"item":"원소재불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":62,"item":"원소재 재고 (수식)","shift":null,"isInv":true,"initInv":47.0},{"row":63,"item":"선삭실적 (입력)","shift":85,"isInv":false,"initInv":0},{"row":64,"item":"선삭불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":65,"item":"선삭완성 재고 (수식)","shift":null,"isInv":true,"initInv":0},{"row":66,"item":"드릴완료 입고 (입력)","shift":90,"isInv":false,"initInv":0},{"row":67,"item":"드릴불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":68,"item":"드릴완성 재고 (수식)","shift":null,"isInv":true,"initInv":0},{"row":69,"item":"보링측면실적 (입력)","shift":180,"isInv":false,"initInv":0},{"row":70,"item":"보링,측면 불량실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":71,"item":"납품 (입력)","shift":null,"isInv":false,"initInv":0},{"row":72,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":395.0}]},{"name":"Q200","rows":[{"row":74,"item":"원소재 입고 (입력)","shift":null,"isInv":false,"initInv":0},{"row":75,"item":"원소재불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":76,"item":"원소재 재고 (수식)","shift":null,"isInv":true,"initInv":0},{"row":77,"item":"선삭실적 (입력)","shift":85,"isInv":false,"initInv":0},{"row":78,"item":"선삭불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":79,"item":"선삭완성 재고 (수식)","shift":null,"isInv":true,"initInv":0},{"row":80,"item":"드릴완료 입고 (입력)","shift":90,"isInv":false,"initInv":0},{"row":81,"item":"드릴불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":82,"item":"드릴완성 재고 (수식)","shift":null,"isInv":true,"initInv":0},{"row":83,"item":"보링측면실적 (입력)","shift":180,"isInv":false,"initInv":0},{"row":84,"item":"보링,측면 불량실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":85,"item":"납품 (입력)","shift":null,"isInv":false,"initInv":0},{"row":86,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":369.0}]},{"name":"K7","rows":[{"row":88,"item":"원소재 입고 (입력)","shift":null,"isInv":false,"initInv":0},{"row":89,"item":"원소재불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":90,"item":"원소재 재고 (수식)","shift":null,"isInv":true,"initInv":6.0},{"row":91,"item":"선삭실적 (입력)","shift":85,"isInv":false,"initInv":0},{"row":92,"item":"선삭불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":93,"item":"선삭완성 재고 (수식)","shift":null,"isInv":true,"initInv":168.0},{"row":94,"item":"드릴완료 입고 (입력)","shift":90,"isInv":false,"initInv":0},{"row":95,"item":"드릴불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":96,"item":"드릴완성 재고 (수식)","shift":null,"isInv":true,"initInv":231.0},{"row":97,"item":"보링측면실적 (입력)","shift":180,"isInv":false,"initInv":0},{"row":98,"item":"보링,측면 불량실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":99,"item":"납품 (입력)","shift":null,"isInv":false,"initInv":0},{"row":100,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":908.0}]},{"name":"LU2 RH","rows":[{"row":102,"item":"원소재 입고 (입력)","shift":null,"isInv":false,"initInv":0},{"row":103,"item":"원소재불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":104,"item":"원소재 재고 (수식)","shift":null,"isInv":true,"initInv":196.0},{"row":105,"item":"선삭실적 (입력)","shift":85,"isInv":false,"initInv":0},{"row":106,"item":"선삭불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":107,"item":"선삭완성 재고 (수식)","shift":null,"isInv":true,"initInv":22.0},{"row":108,"item":"드릴완료 입고 (입력)","shift":90,"isInv":false,"initInv":0},{"row":109,"item":"드릴불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":110,"item":"드릴완성 재고 (수식)","shift":null,"isInv":true,"initInv":139.0},{"row":111,"item":"정삭실적 (입력)","shift":180,"isInv":false,"initInv":0},{"row":112,"item":"정삭 불량실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":113,"item":"정삭완성 재고 (수식)","shift":null,"isInv":true,"initInv":0},{"row":114,"item":"보링실적 (입력)","shift":85,"isInv":false,"initInv":0},{"row":115,"item":"보링 불량실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":116,"item":"납품 (입력)","shift":null,"isInv":false,"initInv":0},{"row":117,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":0}]},{"name":"LU2 LH","rows":[{"row":119,"item":"원소재 입고 (입력)","shift":null,"isInv":false,"initInv":0},{"row":120,"item":"원소재불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":121,"item":"원소재 재고 (수식)","shift":null,"isInv":true,"initInv":0},{"row":122,"item":"선삭실적 (입력)","shift":85,"isInv":false,"initInv":0},{"row":123,"item":"선삭불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":124,"item":"선삭완성 재고 (수식)","shift":null,"isInv":true,"initInv":0},{"row":125,"item":"드릴완료 입고 (입력)","shift":90,"isInv":false,"initInv":0},{"row":126,"item":"드릴불량 실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":127,"item":"드릴완성 재고 (수식)","shift":null,"isInv":true,"initInv":3.0},{"row":128,"item":"정삭실적 (입력)","shift":180,"isInv":false,"initInv":0},{"row":129,"item":"정삭 불량실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":130,"item":"정삭완성 재고 (수식)","shift":null,"isInv":true,"initInv":0},{"row":131,"item":"보링실적 (입력)","shift":85,"isInv":false,"initInv":0},{"row":132,"item":"보링 불량실적 (입력)","shift":null,"isInv":false,"initInv":0},{"row":133,"item":"납품 (입력)","shift":null,"isInv":false,"initInv":0},{"row":134,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":0}]}]},{"name":"구보다","models":[{"name":"E41G 가공","rows":[{"row":4,"item":"선삭소재 입고","shift":180,"isInv":false,"initInv":0},{"row":5,"item":"선삭완료 재고 (수식)","shift":null,"isInv":true,"initInv":100.0},{"row":6,"item":"드릴, 보링 실적","shift":null,"isInv":false,"initInv":0},{"row":7,"item":"납품","shift":null,"isInv":false,"initInv":0},{"row":8,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":118.0}]},{"name":"E41G 조립","rows":[{"row":9,"item":"드릴완료 입고 (수식)","shift":250,"isInv":false,"initInv":0},{"row":10,"item":"드릴완료 재고 (수식)","shift":null,"isInv":true,"initInv":0},{"row":11,"item":"조립 실적","shift":null,"isInv":false,"initInv":0},{"row":12,"item":"납품","shift":null,"isInv":false,"initInv":0},{"row":13,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":58.0}]},{"name":"F39 가공","rows":[{"row":14,"item":"선삭소재 입고","shift":180,"isInv":false,"initInv":0},{"row":15,"item":"선삭완료 재고 (수식)","shift":null,"isInv":true,"initInv":300.0},{"row":16,"item":"드릴, 보링 실적","shift":null,"isInv":false,"initInv":0},{"row":17,"item":"납품","shift":null,"isInv":false,"initInv":0},{"row":18,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":327.0}]},{"name":"F39 조립","rows":[{"row":19,"item":"드릴완료 입고 (수식)","shift":250,"isInv":false,"initInv":0},{"row":20,"item":"드릴완료 재고 (수식)","shift":null,"isInv":true,"initInv":300.0},{"row":21,"item":"조립 실적","shift":null,"isInv":false,"initInv":0},{"row":22,"item":"납품","shift":null,"isInv":false,"initInv":0},{"row":23,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":0}]},{"name":"E52 가공","rows":[{"row":24,"item":"선삭소재 입고","shift":180,"isInv":false,"initInv":0},{"row":25,"item":"선삭완료 재고 (수식)","shift":null,"isInv":true,"initInv":0.0},{"row":26,"item":"드릴, 보링 실적","shift":null,"isInv":false,"initInv":0},{"row":27,"item":"납품","shift":null,"isInv":false,"initInv":0},{"row":28,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":213.0}]},{"name":"E52 조립","rows":[{"row":29,"item":"드릴완료 입고 (수식)","shift":250,"isInv":false,"initInv":0},{"row":30,"item":"드릴완료 재고 (수식)","shift":null,"isInv":true,"initInv":0.0},{"row":31,"item":"조립 실적","shift":null,"isInv":false,"initInv":0},{"row":32,"item":"납품","shift":null,"isInv":false,"initInv":0},{"row":33,"item":"완성재고 (수식)","shift":null,"isInv":true,"initInv":0}]},{"name":"TQ43","rows":[{"row":34,"item":"드릴완료 입고","shift":null,"isInv":false,"initInv":0},{"row":35,"item":"보링측면 실적","shift":null,"isInv":false,"initInv":0},{"row":36,"item":"납품","shift":null,"isInv":false,"initInv":0},{"row":37,"item":"완성재고","shift":null,"isInv":true,"initInv":13.0}]},{"name":"HR6.0","rows":[{"row":38,"item":"드릴완료 입고","shift":null,"isInv":false,"initInv":0},{"row":39,"item":"보링측면 실적","shift":null,"isInv":false,"initInv":0},{"row":40,"item":"납품","shift":null,"isInv":false,"initInv":0},{"row":41,"item":"완성재고","shift":null,"isInv":true,"initInv":75.0}]}]}],"decSeedWia":{"위아생산|8|27":3060,"위아생산|28|18":70,"위아생산|28|19":150,"위아생산|28|20":150,"위아생산|28|23":150,"위아생산|28|24":20,"위아생산|29|26":540}};
+    const WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+    const STORAGE_KEY = 'prod_plan_monthly_v1';
+
+    let state = {
+      month: '2026-12',
+      activeTab: 'overview',
+      values: {},    // key: `${month}|${sheet}|${row}|${day}` -> number
+      initInvs: {}   // key: `${month}|${sheet}|${row}` -> number
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') {
+          state.values = parsed.values || {};
+          state.initInvs = parsed.initInvs || {};
+          if (parsed.month) state.month = parsed.month;
+        }
+      }
+    } catch (e) {}
+
+    const sheetMap = {};
+    DATA.templates.forEach(s => {
+      s.models.forEach((m, mIdx) => {
+        if (!m.rows.some(r => r.item.includes('생산계획'))) {
+          m.rows.unshift({
+            row: 9000 + mIdx,
+            item: '생산계획 (입력)',
+            shift: null,
+            isInv: false,
+            isPlan: true,
+            initInv: 0
+          });
+        }
+      });
+      sheetMap[s.name] = s;
+    });
+
+    // Inline Chart.js plugin to draw value labels above bars & line points
+    const valueLabelsPlugin = {
+      id: 'valueLabelsPlugin',
+      afterDatasetsDraw(chart) {
+        const { ctx } = chart;
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        const isOverview = chart.canvas.id === 'ovChart';
+        chart.data.datasets.forEach((ds, dsIdx) => {
+          const meta = chart.getDatasetMeta(dsIdx);
+          if (meta.hidden) return;
+          const isLine = ds.type === 'line' || chart.config.type === 'line';
+          meta.data.forEach((elem, i) => {
+            const val = ds.data[i];
+            if (val === null || val === undefined || val === 0) return;
+            const label = Number(val).toLocaleString('ko-KR');
+            const x = elem.x;
+            const y = isLine ? elem.y - 6 : elem.y - 3;
+            ctx.font = isOverview ? 'bold 10px Inter, sans-serif' : '600 9px Inter, sans-serif';
+            // Subtle white halo for readability when lines overlap bars
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+            ctx.strokeText(label, x, y);
+            ctx.fillStyle = isLine ? (ds.borderColor || '#1e293b') : '#1e293b';
+            ctx.fillText(label, x, y);
+          });
+        });
+        ctx.restore();
+      }
+    };
+
+    let ovChart = null;
+    let trendChart = null;
+    let editingTd = null;
+
+    const MODELS_STORAGE_KEY = 'prod_plan_models_v1';
+    const DEFAULT_TEMPLATES_SNAPSHOT = JSON.parse(JSON.stringify(DATA.templates));
+
+    function saveModels() {
+      try { localStorage.setItem(MODELS_STORAGE_KEY, JSON.stringify(DATA.templates)); } catch (e) {}
+    }
+
+    function rebuildSheetMap() {
+      Object.keys(sheetMap).forEach(k => delete sheetMap[k]);
+      DATA.templates.forEach(s => {
+        s.models.forEach((m, mIdx) => {
+          if (!m.rows.some(r => r.item.includes('생산계획'))) {
+            m.rows.unshift({
+              row: 9000 + mIdx,
+              item: '생산계획 (입력)',
+              shift: null,
+              isInv: false,
+              isPlan: true,
+              initInv: 0
+            });
+          }
+        });
+        sheetMap[s.name] = s;
+      });
+    }
+
+    function loadSavedModels() {
+      try {
+        const raw = localStorage.getItem(MODELS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length >= 1) {
+            DATA.templates = parsed;
+            rebuildSheetMap();
+          }
+        }
+      } catch (e) {}
+    }
+    loadSavedModels();
+
+    function getNextRowId(sheet) {
+      let maxR = 10000;
+      sheet.models.forEach(m => m.rows.forEach(r => { if (r.row >= maxR) maxR = r.row + 1; }));
+      return maxR;
+    }
+
+    function persist() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ month: state.month, values: state.values, initInvs: state.initInvs })); } catch (e) {}
+      saveModels();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function fmt(v) {
+      if (v === null || v === undefined || v === '') return '';
+      if (typeof v === 'number') return v.toLocaleString('ko-KR');
+      return String(v);
+    }
+
+    function getMonthDays(ym) {
+      const [yStr, mStr] = ym.split('-');
+      const y = Number(yStr), m = Number(mStr);
+      const total = new Date(y, m, 0).getDate();
+      const days = [];
+      for (let d = 1; d <= total; d++) {
+        const dt = new Date(y, m - 1, d);
+        const wdIdx = dt.getDay();
+        days.push({
+          day: d,
+          label: `${m}/${d}`,
+          wd: WEEKDAYS_KO[wdIdx],
+          isSat: wdIdx === 6,
+          isSun: wdIdx === 0,
+          isToday: (y === 2026 && m === 12 && d === 22)
+        });
+      }
+      return { year: y, month: m, total, days };
+    }
+
+    function getInitInv(sheetName, rowObj) {
+      const k = `${state.month}|${sheetName}|${rowObj.row}`;
+      return Object.prototype.hasOwnProperty.call(state.initInvs, k) ? state.initInvs[k] : (rowObj.initInv || 0);
+    }
+
+    function getVal(sheetName, rowNum, day) {
+      const k = `${state.month}|${sheetName}|${rowNum}|${day}`;
+      return Object.prototype.hasOwnProperty.call(state.values, k) ? state.values[k] : null;
+    }
+
+    // Compute monthly values per row including automatic inventory roll-forward within each model
+    function computeModelRows(sheetName, model, numDays) {
+      const computed = {};
+      const byRow = {};
+      model.rows.forEach(r => { byRow[r.row] = r; });
+
+      // Raw inputs for non-inventory rows
+      model.rows.forEach(r => {
+        if (!r.isInv) {
+          const arr = [];
+          let sum = 0;
+          for (let d = 1; d <= numDays; d++) {
+            const v = getVal(sheetName, r.row, d);
+            arr.push(v);
+            if (typeof v === 'number') sum += v;
+          }
+          computed[r.row] = { vals: arr, sum, initInv: getInitInv(sheetName, r), negCnt: arr.filter(x => typeof x === 'number' && x < 0).length };
+        }
+      });
+
+      // Automatic roll-forward for inventory rows: match nearest receipt/production (+) and delivery/consumption (-)
+      model.rows.forEach((r, idx) => {
+        if (!r.isInv) return;
+        const init = getInitInv(sheetName, r);
+        let running = init;
+        const arr = [];
+        let negCnt = 0;
+
+        // Simple smart linkage inside the model
+        const prevRow = idx > 0 ? model.rows[idx - 1] : null;
+        const prev2Row = idx > 1 ? model.rows[idx - 2] : null;
+        const nextRow = idx + 1 < model.rows.length ? model.rows[idx + 1] : null;
+        const isFinalInv = r.item.includes('완성재고');
+
+        // Find key rows inside model for 완성재고
+        let prodRow = null, delivRow = null;
+        if (isFinalInv) {
+          delivRow = model.rows.find(x => !x.isInv && x.item.includes('납품'));
+          prodRow = model.rows.find(x => !x.isInv && !x.isPlan && (x.item.includes('실적') || x.item.includes('보링') || x.item.includes('조립') || x.item.includes('기어세퍼')) && !x.item.includes('불량'));
+        }
+
+        for (let d = 1; d <= numDays; d++) {
+          let plus = 0, minus = 0;
+          if (isFinalInv && (prodRow || delivRow)) {
+            if (prodRow && typeof computed[prodRow.row].vals[d - 1] === 'number') plus += computed[prodRow.row].vals[d - 1];
+            if (delivRow && typeof computed[delivRow.row].vals[d - 1] === 'number') minus += computed[delivRow.row].vals[d - 1];
+          } else {
+            if (prevRow && !prevRow.isInv && !prevRow.isPlan && typeof computed[prevRow.row].vals[d - 1] === 'number') plus += computed[prevRow.row].vals[d - 1];
+            if (nextRow && !nextRow.isInv && !nextRow.isPlan && typeof computed[nextRow.row].vals[d - 1] === 'number') minus += computed[nextRow.row].vals[d - 1];
+            if (prevRow && prevRow.item.includes('불량') && prev2Row && !prev2Row.isInv) {
+              plus = typeof computed[prev2Row.row].vals[d - 1] === 'number' ? computed[prev2Row.row].vals[d - 1] : 0;
+              minus += typeof computed[prevRow.row].vals[d - 1] === 'number' ? computed[prevRow.row].vals[d - 1] : 0;
+            }
+          }
+          running = Math.round((running + plus - minus) * 100) / 100;
+          if (running < 0) negCnt++;
+          arr.push(running);
+        }
+        computed[r.row] = { vals: arr, sum: null, initInv: init, negCnt };
+      });
+      return computed;
+    }
+
+    function updateHeaderMonth() {
+      const info = getMonthDays(state.month);
+      document.getElementById('hdrMonthLabel').textContent = `${info.year}년 ${info.month}월`;
+      document.getElementById('monthPicker').value = state.month;
+    }
+
+    function renderOverview() {
+      const info = getMonthDays(state.month);
+      document.getElementById('ovPeriodText').textContent = `${info.year}-${String(info.month).padStart(2, '0')}`;
+      document.getElementById('ovDaysText').textContent = `1일 ~ ${info.total}일 (${info.total}일간)`;
+
+      let totalInputs = 0;
+      let totalNeg = 0;
+      const cardsEl = document.getElementById('ovSheetCards');
+      cardsEl.innerHTML = '';
+
+      const chartLabels = [];
+      const planSeries = [], inSeries = [], prodSeries = [], delivSeries = [];
+
+      DATA.templates.forEach(s => {
+        let sInputs = 0, sNeg = 0, sPlan = 0, sIn = 0, sProd = 0, sDeliv = 0;
+        s.models.forEach(m => {
+          const comp = computeModelRows(s.name, m, info.total);
+          m.rows.forEach(r => {
+            const c = comp[r.row];
+            if (r.isInv) {
+              sNeg += c.negCnt;
+            } else {
+              c.vals.forEach(v => { if (typeof v === 'number' && v !== 0) sInputs++; });
+              if (r.isPlan || r.item.includes('생산계획')) sPlan += c.sum;
+              else if (r.item.includes('입고')) sIn += c.sum;
+              else if (r.item.includes('납품')) sDeliv += c.sum;
+              else if (!r.item.includes('불량')) sProd += c.sum;
+            }
+          });
+        });
+
+        totalInputs += sInputs;
+        totalNeg += sNeg;
+        chartLabels.push(s.name);
+        planSeries.push(Math.round(sPlan));
+        inSeries.push(Math.round(sIn));
+        prodSeries.push(Math.round(sProd));
+        delivSeries.push(Math.round(sDeliv));
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left rounded-xl border border-slate-200 p-3.5 hover:border-slate-400 hover:bg-slate-50 transition flex items-center justify-between gap-3';
+        btn.innerHTML = `
+          <div>
+            <div class="font-semibold text-sm text-slate-900">${s.name} <span class="text-xs font-normal text-slate-500 ml-1">${s.models.length}개 기종</span></div>
+            <div class="text-xs text-slate-500 mt-0.5">계획 ${fmt(Math.round(sPlan))} · 입고 ${fmt(Math.round(sIn))} · 실적 ${fmt(Math.round(sProd))} · 납품 ${fmt(Math.round(sDeliv))}</div>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] font-medium">
+            <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-700">입력 ${sInputs}</span>
+            ${sNeg ? `<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700">부족 ${sNeg}</span>` : `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700">정상</span>`}
+          </div>
+        `;
+        btn.addEventListener('click', () => switchTab(s.name));
+        cardsEl.appendChild(btn);
+      });
+
+      document.getElementById('ovInputCnt').textContent = fmt(totalInputs);
+      const mTotal = DATA.templates.reduce((a, s) => a + s.models.length, 0);
+      document.getElementById('ovModelTotal').textContent = `${mTotal}개`;
+      document.getElementById('ovModelBreakdown').textContent = DATA.templates.map(s => `${s.name.replace('생산','')} ${s.models.length}`).join(' · ');
+      document.getElementById('ovNegCnt').textContent = fmt(totalNeg);
+
+      const ctx = document.getElementById('ovChart').getContext('2d');
+      if (ovChart) ovChart.destroy();
+      ovChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: chartLabels,
+          datasets: [
+            { label: '생산계획 합계', data: planSeries, backgroundColor: '#6366f1', borderRadius: 5 },
+            { label: '입고 합계', data: inSeries, backgroundColor: '#60a5fa', borderRadius: 5 },
+            { label: '실적 합계', data: prodSeries, backgroundColor: '#34d399', borderRadius: 5 },
+            { label: '납품 합계', data: delivSeries, backgroundColor: '#fb923c', borderRadius: 5 }
+          ]
+        },
+        plugins: [valueLabelsPlugin],
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 20 } },
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
+          scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
+        }
+      });
+    }
+
+    function populateModelFilter(sheet) {
+      const sel = document.getElementById('modelFilter');
+      sel.innerHTML = '';
+      const allOpt = document.createElement('option');
+      allOpt.value = '__ALL__';
+      allOpt.textContent = `전체 기종 (${sheet.models.length}개)`;
+      sel.appendChild(allOpt);
+      sheet.models.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m.name;
+        opt.textContent = m.name;
+        sel.appendChild(opt);
+      });
+      if (sheet.models.length > 0) sel.value = sheet.models[0].name;
+    }
+
+    function renderTrendChart(sheet, modelName, info) {
+      const model = modelName === '__ALL__' ? sheet.models[0] : sheet.models.find(m => m.name === modelName) || sheet.models[0];
+      const comp = computeModelRows(sheet.name, model, info.total);
+      document.getElementById('trendTitle').textContent = `${sheet.name} · ${model.name} (${info.year}년 ${info.month}월)`;
+
+      const labels = info.days.map(d => `${d.day}일(${d.wd})`);
+      const datasets = [];
+      const palette = ['#2563eb', '#16a34a', '#ea580c', '#7c3aed', '#0891b2'];
+      let pIdx = 0, negCnt = 0;
+
+      model.rows.forEach(r => {
+        const c = comp[r.row];
+        if (r.isInv) negCnt += c.negCnt;
+        if (r.isPlan) {
+          datasets.push({
+            label: '생산계획',
+            data: c.vals.map(v => v ?? 0),
+            type: 'line',
+            borderColor: '#4f46e5',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            borderDash: [5, 3],
+            pointRadius: 2.5,
+            tension: 0.1
+          });
+        } else if (r.isInv && (r.item.includes('완성') || r.item.includes('소재 재고') || r.item.includes('선삭완료 재고'))) {
+          datasets.push({
+            label: r.item,
+            data: c.vals,
+            type: 'line',
+            borderColor: r.item.includes('완성') ? '#dc2626' : '#f59e0b',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            pointRadius: 2,
+            tension: 0.15
+          });
+        } else if (!r.isInv && datasets.length < 5) {
+          const color = palette[pIdx % palette.length];
+          pIdx++;
+          datasets.push({
+            label: r.item,
+            data: c.vals.map(v => v ?? 0),
+            type: 'bar',
+            backgroundColor: color + '99',
+            borderColor: color,
+            borderWidth: 0.5
+          });
+        }
+      });
+
+      const planObj = model.rows.find(x => x.isPlan);
+      const actObj = model.rows.find(x => !x.isInv && !x.isPlan && (x.item.includes('실적') || x.item.includes('보링') || x.item.includes('조립') || x.item.includes('기어세퍼')) && !x.item.includes('불량'));
+      const planSum = planObj ? (comp[planObj.row].sum || 0) : 0;
+      const actSum = actObj ? (comp[actObj.row].sum || 0) : 0;
+      const achRate = planSum > 0 ? Math.round((actSum / planSum) * 1000) / 10 : null;
+      document.getElementById('quickStats').innerHTML = `
+        <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-medium">계획합계: ${fmt(Math.round(planSum))}</span>
+        ${achRate !== null ? `<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">달성률: ${achRate}%</span>` : ''}
+        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">1일~${info.total}일</span>
+        ${negCnt ? `<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold">부족 일수: ${negCnt}건</span>` : `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-medium">재고 정상</span>`}
+      `;
+
+      const ctx = document.getElementById('trendChart').getContext('2d');
+      if (trendChart) trendChart.destroy();
+      trendChart = new Chart(ctx, {
+        type: 'bar',
+        data: { labels, datasets },
+        plugins: [valueLabelsPlugin],
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 22 } },
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { maxTicksLimit: 16, font: { size: 10 } }, grid: { display: false } },
+            y: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    function renderSheetGrid() {
+      const sheet = sheetMap[state.activeTab];
+      if (!sheet) return;
+      const info = getMonthDays(state.month);
+      const modelVal = document.getElementById('modelFilter').value;
+      const q = document.getElementById('itemSearch').value.trim().toLowerCase();
+      const onlyNeg = document.getElementById('onlyNegToggle').checked;
+
+      document.getElementById('loadSeedBtn').classList.toggle('hidden', sheet.name !== '위아생산');
+      renderTrendChart(sheet, modelVal, info);
+
+      const thead = document.getElementById('excelThead');
+      const tbody = document.getElementById('excelTbody');
+
+      let h1 = `<tr>
+        <th class="sticky-col-1 text-left">기종</th>
+        <th class="sticky-col-2 text-center">SHIFT</th>
+        <th class="sticky-col-3 text-left">항목</th>
+        <th class="sticky-col-4 text-right">월간합계</th>
+        <th class="sticky-col-5 text-right">초기재고</th>`;
+      let h2 = `<tr class="wd-row">
+        <th class="sticky-col-1"></th>
+        <th class="sticky-col-2"></th>
+        <th class="sticky-col-3"></th>
+        <th class="sticky-col-4 text-center text-[10px]">D열</th>
+        <th class="sticky-col-5 text-center text-[10px]">E열(재고행)</th>`;
+
+      info.days.forEach(d => {
+        const cls = d.isToday ? 'today-col' : (d.isSat ? 'wd-sat' : (d.isSun ? 'wd-sun' : ''));
+        h1 += `<th class="text-center ${cls}">${d.day}</th>`;
+        h2 += `<th class="text-center ${cls}">${d.wd}</th>`;
+      });
+      thead.innerHTML = h1 + '</tr>' + h2 + '</tr>';
+
+      const frag = document.createDocumentFragment();
+      let rendered = 0;
+
+      sheet.models.forEach(m => {
+        if (modelVal !== '__ALL__' && m.name !== modelVal) return;
+        const comp = computeModelRows(sheet.name, m, info.total);
+        const rows = m.rows.filter(r => {
+          if (q && !r.item.toLowerCase().includes(q) && !m.name.toLowerCase().includes(q)) return false;
+          if (onlyNeg && (!r.isInv || comp[r.row].negCnt === 0)) return false;
+          return true;
+        });
+
+        rows.forEach((r, idx) => {
+          rendered++;
+          const c = comp[r.row];
+          const tr = document.createElement('tr');
+          tr.className = r.isPlan ? 'row-plan' : (r.isInv ? 'row-inv' : 'row-normal');
+
+          let html = `
+            <td class="sticky-col-1 font-medium text-slate-800" title="${m.name}">${idx === 0 ? m.name : ''}</td>
+            <td class="sticky-col-2 text-center text-slate-500">${fmt(r.shift)}</td>
+            <td class="sticky-col-3 text-slate-700 cursor-pointer hover:bg-indigo-50" data-edit-item-row="${r.row}" data-edit-item-model="${m.name}" title="더블클릭으로 항목명 수정">${r.item}</td>
+            <td class="sticky-col-4 text-right ${!r.isInv ? 'cell-sum-col' : 'text-slate-400'}">${r.isInv ? '-' : fmt(Math.round(c.sum * 100) / 100)}</td>
+            ${r.isInv
+              ? `<td class="sticky-col-5 cell-init-edit"><input type="text" inputmode="numeric" class="init-input" value="${fmt(c.initInv)}" data-init-row="${r.row}" data-model="${m.name}" data-item="${r.item}" aria-label="${m.name} ${r.item} 초기재고" /></td>`
+              : `<td class="sticky-col-5 cell-init-na">-</td>`}
+          `;
+
+          info.days.forEach((d, i) => {
+            const v = c.vals[i];
+            let cls = 'text-right';
+            if (!r.isInv) cls += ' hover:bg-blue-50 p-0.5';
+            if (!r.isInv && typeof v === 'number' && v !== 0) cls += ' cell-filled';
+            if (typeof v === 'number' && v < 0) cls += ' cell-neg';
+            if (r.isInv) {
+              html += `<td class="${cls}" data-type="inv" data-row="${r.row}" data-day="${d.day}" data-model="${m.name}" data-item="${r.item}" data-label="${info.month}/${d.day}(${d.wd})">${fmt(v)}</td>`;
+            } else {
+              const rawVal = (v === null || v === undefined) ? '' : String(v);
+              html += `<td class="${cls}" data-type="day" data-row="${r.row}" data-day="${d.day}" data-model="${m.name}" data-item="${r.item}" data-label="${info.month}/${d.day}(${d.wd})"><input type="text" inputmode="decimal" class="day-inline-input" value="${rawVal}" data-day-input="1" data-row="${r.row}" data-day="${d.day}" data-model="${m.name}" data-item="${r.item}" data-label="${info.month}/${d.day}(${d.wd})" aria-label="${m.name} ${r.item} ${info.month}/${d.day}" /></td>`;
+            }
+          });
+          tr.innerHTML = html;
+          frag.appendChild(tr);
+        });
+      });
+
+      tbody.innerHTML = '';
+      if (rendered === 0) {
+        const empty = document.createElement('tr');
+        empty.innerHTML = `<td colspan="${5 + info.total}" class="text-center py-8 text-slate-400">조건에 맞는 행이 없습니다.</td>`;
+        tbody.appendChild(empty);
+      } else {
+        tbody.appendChild(frag);
+      }
+    }
+
+    function exportCsv() {
+      const sheet = sheetMap[state.activeTab];
+      if (!sheet) return;
+      const info = getMonthDays(state.month);
+      const modelVal = document.getElementById('modelFilter').value;
+      const header = ['기종', 'SHIFT', '항목', '월간합계', '초기재고', ...info.days.map(d => `${info.month}/${d.day}(${d.wd})`)];
+      const lines = [header.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')];
+      sheet.models.forEach(m => {
+        if (modelVal !== '__ALL__' && m.name !== modelVal) return;
+        const comp = computeModelRows(sheet.name, m, info.total);
+        m.rows.forEach(r => {
+          const c = comp[r.row];
+          lines.push([m.name, r.shift ?? '', r.item, r.isInv ? '' : Math.round(c.sum * 100) / 100, c.initInv, ...c.vals.map(v => v ?? '')]
+            .map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        });
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${sheet.name}_${state.month}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`${sheet.name}_${state.month}.csv 저장 완료`);
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      renderTabBar();
+      const vOv = document.getElementById('viewOverview');
+      const vSh = document.getElementById('viewSheet');
+      if (tabName === 'overview') {
+        vOv.classList.remove('hidden');
+        vSh.classList.add('hidden');
+        renderOverview();
+      } else {
+        vOv.classList.add('hidden');
+        vSh.classList.remove('hidden');
+        if (!sheetMap[tabName]) { state.activeTab = 'overview'; renderTabBar(); vOv.classList.remove('hidden'); vSh.classList.add('hidden'); renderOverview(); return; }
+        populateModelFilter(sheetMap[tabName]);
+        document.getElementById('itemSearch').value = '';
+        document.getElementById('onlyNegToggle').checked = false;
+        renderSheetGrid();
+      }
+    }
+
+    let selectedTarget = null; // { type: 'day'|'init'|'inv', row, day, model, item, label }
+
+    function clearSelectionOutline() {
+      document.querySelectorAll('#excelTbody td.cell-selected').forEach(el => el.classList.remove('cell-selected'));
+    }
+
+    function applyExcelPaste(tsvText, target) {
+      if (!target || state.activeTab === 'overview') return;
+      const sheetName = state.activeTab;
+      const sheet = sheetMap[sheetName];
+      if (!sheet) return;
+      const info = getMonthDays(state.month);
+
+      // Parse Excel TSV (strip trailing single empty newline)
+      const rawLines = tsvText.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+      if (rawLines.length > 1 && rawLines[rawLines.length - 1] === '') rawLines.pop();
+      const matrix = rawLines.map(line => line.split('\t'));
+      if (!matrix.length) return;
+
+      // Build ordered list of visible DOM rows in tbody for exact visual pasting
+      const trs = Array.from(document.querySelectorAll('#excelTbody tr'));
+      const startTrIdx = trs.findIndex(tr => tr.querySelector(`td[data-row="${target.row}"]`));
+      if (startTrIdx === -1) return;
+
+      let pastedCnt = 0;
+      let skippedInv = 0;
+      let usedRows = 0;
+      let maxCols = 0;
+
+      for (let rOff = 0; rOff < matrix.length; rOff++) {
+        const tr = trs[startTrIdx + rOff];
+        if (!tr) break;
+        const rowTdAny = tr.querySelector('td[data-row]');
+        if (!rowTdAny) continue;
+        const rowNum = Number(rowTdAny.dataset.row);
+        const rowType = rowTdAny.dataset.type;
+        if (rowType === 'inv') {
+          skippedInv++;
+          continue;
+        }
+        usedRows++;
+        const cols = matrix[rOff];
+        if (cols.length > maxCols) maxCols = cols.length;
+
+        for (let cOff = 0; cOff < cols.length; cOff++) {
+          const rawVal = cols[cOff].trim();
+          if (target.type === 'init' && cOff === 0) {
+            const clean = rawVal.replace(/,/g, '');
+            const k = `${state.month}|${sheetName}|${rowNum}`;
+            if (clean === '') state.initInvs[k] = 0;
+            else {
+              const num = Number(clean);
+              if (!Number.isNaN(num)) { state.initInvs[k] = num; pastedCnt++; }
+            }
+          } else {
+            const baseDay = target.type === 'init' ? 1 : target.day;
+            const destDay = target.type === 'init' ? (baseDay + cOff - 1) : (baseDay + cOff);
+            if (destDay < 1 || destDay > info.total) continue;
+            const clean = rawVal.replace(/,/g, '');
+            const k = `${state.month}|${sheetName}|${rowNum}|${destDay}`;
+            if (clean === '' || clean === '-') {
+              delete state.values[k];
+            } else {
+              const num = Number(clean);
+              if (!Number.isNaN(num)) {
+                state.values[k] = num;
+                pastedCnt++;
+              }
+            }
+          }
+        }
+      }
+
+      persist();
+      renderSheetGrid();
+      const note = skippedInv > 0 ? ` (자동계산 재고 행 ${skippedInv}개 건너뜀)` : '';
+      showToast(`엑셀 붙여넣기 완료: ${pastedCnt}개 셀 (${usedRows}행 × ${maxCols}열)${note}`);
+    }
+
+    function openInlineEditor(td) {
+      if (!td || td.dataset.type === 'inv') return;
+      if (editingTd === td) return;
+
+      const sheetName = state.activeTab;
+      const rowNum = Number(td.dataset.row);
+      const sheet = sheetMap[sheetName];
+      const rowObj = sheet.models.flatMap(m => m.rows).find(r => r.row === rowNum);
+      if (!rowObj) return;
+
+      const isInit = td.dataset.type === 'init';
+      const day = isInit ? null : Number(td.dataset.day);
+      const curVal = isInit ? getInitInv(sheetName, rowObj) : getVal(sheetName, rowNum, day);
+
+      editingTd = td;
+      const input = document.createElement('input');
+      input.type = 'number';
+      input.step = 'any';
+      input.value = curVal === null || curVal === undefined ? '' : curVal;
+      input.className = 'w-full min-w-[52px] box-border text-right bg-white border border-blue-500 rounded px-1 py-0.5 text-xs outline-none shadow-sm';
+      td.textContent = '';
+      td.appendChild(input);
+      input.focus();
+      input.select();
+
+      let done = false;
+      const finish = (commit) => {
+        if (done) return;
+        done = true;
+        editingTd = null;
+        if (commit) {
+          const raw = input.value.trim();
+          if (isInit) {
+            const k = `${state.month}|${sheetName}|${rowNum}`;
+            state.initInvs[k] = raw === '' ? 0 : (Number.isNaN(Number(raw)) ? 0 : Number(raw));
+          } else {
+            const k = `${state.month}|${sheetName}|${rowNum}|${day}`;
+            if (raw === '') delete state.values[k];
+            else {
+              const num = Number(raw);
+              if (!Number.isNaN(num)) state.values[k] = num;
+            }
+          }
+          persist();
+        }
+        renderSheetGrid();
+      };
+
+      // Allow pasting multi-cell Excel range even when inline input is focused!
+      input.addEventListener('paste', (pe) => {
+        const text = (pe.clipboardData || window.clipboardData).getData('text');
+        if (text && (text.includes('\t') || text.includes('\n') || text.includes(','))) {
+          pe.preventDefault();
+          done = true;
+          editingTd = null;
+          applyExcelPaste(text, {
+            type: isInit ? 'init' : 'day',
+            row: rowNum,
+            day: day || 1
+          });
+        }
+      });
+
+      input.addEventListener('blur', () => finish(true));
+      input.addEventListener('keydown', (ke) => {
+        if (ke.key === 'Enter') { ke.preventDefault(); finish(true); }
+        else if (ke.key === 'Escape') { ke.preventDefault(); finish(false); }
+      });
+    }
+
+    
+    // Live immediate input sync without waiting for Enter or blur
+    let liveRenderTimer = null;
+    function syncLiveStatsAndCharts() {
+      const sheet = sheetMap[state.activeTab];
+      if (!sheet) return;
+      const info = getMonthDays(state.month);
+      const modelVal = document.getElementById('modelFilter').value;
+
+      // Update monthly sum (D열) and calculated inventory cells (E열, day inv cells) in-place
+      sheet.models.forEach(m => {
+        const comp = computeModelRows(sheet.name, m, info.total);
+        m.rows.forEach(r => {
+          const c = comp[r.row];
+          if (!r.isInv) {
+            const sumTd = document.querySelector(`#excelTbody td[data-row="${r.row}"].cell-sum-col`);
+            if (sumTd) sumTd.textContent = fmt(Math.round(c.sum * 100) / 100);
+          } else {
+            const initInp = document.querySelector(`#excelTbody input.init-input[data-init-row="${r.row}"]`);
+            if (initInp && document.activeElement !== initInp) {
+              initInp.value = fmt(c.initInv);
+            }
+            c.vals.forEach((v, idx) => {
+              const day = idx + 1;
+              const td = document.querySelector(`#excelTbody td[data-type="inv"][data-row="${r.row}"][data-day="${day}"]`);
+              if (td) {
+                td.textContent = fmt(v);
+                td.classList.toggle('cell-neg', typeof v === 'number' && v < 0);
+              }
+            });
+          }
+        });
+      });
+
+      clearTimeout(liveRenderTimer);
+      liveRenderTimer = setTimeout(() => {
+        renderTrendChart(sheet, modelVal, info);
+      }, 80);
+    }
+
+    document.getElementById('excelTbody').addEventListener('input', (e) => {
+      const inp = e.target.closest('input.day-inline-input');
+      if (inp) {
+        const rowNum = Number(inp.dataset.row);
+        const day = Number(inp.dataset.day);
+        const raw = inp.value.replace(/,/g, '').trim();
+        const k = `${state.month}|${state.activeTab}|${rowNum}|${day}`;
+        const td = inp.closest('td');
+        if (raw === '' || raw === '-') {
+          delete state.values[k];
+          if (td) td.classList.remove('cell-filled');
+        } else {
+          const num = Number(raw);
+          if (!Number.isNaN(num)) {
+            state.values[k] = num;
+            if (td) td.classList.toggle('cell-filled', num !== 0);
+          }
+        }
+        persist();
+        syncLiveStatsAndCharts();
+        return;
+      }
+
+      const initInp = e.target.closest('input.init-input');
+      if (initInp) {
+        const rowNum = Number(initInp.dataset.initRow);
+        const raw = initInp.value.replace(/,/g, '').trim();
+        const k = `${state.month}|${state.activeTab}|${rowNum}`;
+        if (raw === '' || raw === '-') {
+          state.initInvs[k] = 0;
+        } else {
+          const num = Number(raw);
+          if (!Number.isNaN(num)) state.initInvs[k] = num;
+        }
+        persist();
+        syncLiveStatsAndCharts();
+      }
+    });
+
+    document.getElementById('excelTbody').addEventListener('focusin', (e) => {
+      const inp = e.target.closest('input.day-inline-input');
+      if (!inp) return;
+      const td = inp.closest('td');
+      clearSelectionOutline();
+      if (td) td.classList.add('cell-selected');
+      selectedTarget = {
+        type: 'day',
+        row: Number(inp.dataset.row),
+        day: Number(inp.dataset.day),
+        model: inp.dataset.model,
+        item: inp.dataset.item,
+        label: inp.dataset.label
+      };
+      inp.select();
+      document.getElementById('cellInspector').textContent = `바로 입력 중: ${inp.dataset.model} · ${inp.dataset.item} (${inp.dataset.label}) — 타이핑 즉시 합계·재고·차트 반영`;
+    });
+
+    document.getElementById('excelTbody').addEventListener('paste', (e) => {
+      const inp = e.target.closest('input.day-inline-input, input.init-input');
+      if (!inp) return;
+      const text = (e.clipboardData || window.clipboardData).getData('text');
+      if (text && (text.includes('\t') || text.includes('\n'))) {
+        e.preventDefault();
+        const isInit = inp.classList.contains('init-input');
+        applyExcelPaste(text, {
+          type: isInit ? 'init' : 'day',
+          row: Number(isInit ? inp.dataset.initRow : inp.dataset.row),
+          day: isInit ? 1 : Number(inp.dataset.day)
+        });
+      }
+    });
+
+    document.getElementById('excelTbody').addEventListener('keydown', (e) => {
+      const inp = e.target.closest('input.day-inline-input');
+      if (!inp) return;
+      const rowNum = Number(inp.dataset.row);
+      const day = Number(inp.dataset.day);
+      const info = getMonthDays(state.month);
+      let nextInp = null;
+      if (e.key === 'ArrowRight' && inp.selectionStart === inp.value.length && day < info.total) {
+        nextInp = document.querySelector(`#excelTbody input.day-inline-input[data-row="${rowNum}"][data-day="${day + 1}"]`);
+      } else if (e.key === 'ArrowLeft' && inp.selectionStart === 0 && day > 1) {
+        nextInp = document.querySelector(`#excelTbody input.day-inline-input[data-row="${rowNum}"][data-day="${day - 1}"]`);
+      } else if (e.key === 'Enter' || e.key === 'ArrowDown') {
+        const trs = Array.from(document.querySelectorAll('#excelTbody tr'));
+        const curIdx = trs.findIndex(tr => tr.contains(inp));
+        for (let i = curIdx + 1; i < trs.length; i++) {
+          const cand = trs[i].querySelector(`input.day-inline-input[data-day="${day}"]`);
+          if (cand) { nextInp = cand; break; }
+        }
+      } else if (e.key === 'ArrowUp') {
+        const trs = Array.from(document.querySelectorAll('#excelTbody tr'));
+        const curIdx = trs.findIndex(tr => tr.contains(inp));
+        for (let i = curIdx - 1; i >= 0; i--) {
+          const cand = trs[i].querySelector(`input.day-inline-input[data-day="${day}"]`);
+          if (cand) { nextInp = cand; break; }
+        }
+      }
+      if (nextInp) {
+        e.preventDefault();
+        nextInp.focus();
+        nextInp.select();
+      }
+    });
+
+    // Always-visible 초기재고 (E열) input handlers
+    document.getElementById('excelTbody').addEventListener('focusin', (e) => {
+      const inp = e.target.closest('input.init-input');
+      if (!inp) return;
+      const raw = inp.value.replace(/,/g, '').trim();
+      inp.value = raw;
+      inp.select();
+      document.getElementById('cellInspector').textContent = `초기재고(E열) 입력: ${inp.dataset.model} · ${inp.dataset.item} — 입력 후 Enter 또는 바깥 클릭 시 월 전체 재고 자동 재계산`;
+    });
+
+    document.getElementById('excelTbody').addEventListener('change', (e) => {
+      const inp = e.target.closest('input.init-input');
+      if (!inp) return;
+      const rowNum = Number(inp.dataset.initRow);
+      const clean = inp.value.replace(/,/g, '').trim();
+      const num = clean === '' ? 0 : Number(clean);
+      if (!Number.isNaN(num)) {
+        state.initInvs[`${state.month}|${state.activeTab}|${rowNum}`] = num;
+        persist();
+      }
+      renderSheetGrid();
+    });
+
+    document.getElementById('excelTbody').addEventListener('keydown', (e) => {
+      const inp = e.target.closest('input.init-input');
+      if (!inp) return;
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        inp.blur();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        renderSheetGrid();
+      }
+    });
+
+    // Single-click selects cell (for instant Ctrl+C / Ctrl+V); double-click opens inline editor
+    document.getElementById('excelTbody').addEventListener('click', (e) => {
+      const td = e.target.closest('td[data-type]');
+      if (!td) return;
+      clearSelectionOutline();
+      td.classList.add('cell-selected');
+      selectedTarget = {
+        type: td.dataset.type,
+        row: Number(td.dataset.row),
+        day: td.dataset.day ? Number(td.dataset.day) : 1,
+        model: td.dataset.model,
+        item: td.dataset.item,
+        label: td.dataset.label || '초기재고(E열)'
+      };
+      if (td.dataset.type === 'inv') {
+        document.getElementById('cellInspector').textContent = `${selectedTarget.model} · ${selectedTarget.item} (${selectedTarget.label}) — 자동 계산 재고 행 (Ctrl+C 복사 가능)`;
+      } else {
+        document.getElementById('cellInspector').textContent = selectedTarget.type === 'init'
+          ? `선택됨: ${selectedTarget.model} · ${selectedTarget.item} (초기재고 E열) — 더블클릭·Enter로 수정 (변경 시 월 전체 재고 자동 재계산)`
+          : `선택됨: ${selectedTarget.model} · ${selectedTarget.item} (${selectedTarget.label}) — Ctrl+V로 엑셀 붙여넣기 · 더블클릭으로 수정`;
+      }
+    });
+
+    document.getElementById('excelTbody').addEventListener('dblclick', (e) => {
+      const itemTd = e.target.closest('td[data-edit-item-row]');
+      if (itemTd) {
+        const sheet = sheetMap[state.activeTab];
+        const mObj = sheet.models.find(m => m.name === itemTd.dataset.editItemModel);
+        const rNum = Number(itemTd.dataset.editItemRow);
+        const rObj = mObj ? mObj.rows.find(r => r.row === rNum) : null;
+        if (!rObj) return;
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.value = rObj.item;
+        inp.className = 'w-full box-border bg-white border border-indigo-500 rounded px-1 py-0.5 text-xs outline-none';
+        itemTd.textContent = '';
+        itemTd.appendChild(inp);
+        inp.focus();
+        inp.select();
+        let done = false;
+        const commit = (ok) => {
+          if (done) return;
+          done = true;
+          if (ok && inp.value.trim()) {
+            rObj.item = inp.value.trim();
+            saveModels();
+            showToast(`항목명이 '${rObj.item}'(으)로 수정되었습니다.`);
+          }
+          renderSheetGrid();
+        };
+        inp.addEventListener('blur', () => commit(true));
+        inp.addEventListener('keydown', (ke) => {
+          if (ke.key === 'Enter') { ke.preventDefault(); commit(true); }
+          else if (ke.key === 'Escape') { ke.preventDefault(); commit(false); }
+        });
+        return;
+      }
+      const td = e.target.closest('td[data-type]');
+      if (!td) return;
+      openInlineEditor(td);
+    });
+
+    // Global Excel Ctrl+V / Ctrl+C / Delete handler
+    document.addEventListener('paste', (e) => {
+      if (editingTd || state.activeTab === 'overview') return;
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+      if (!selectedTarget) {
+        showToast('먼저 붙여넣기 시작할 셀을 클릭하세요.');
+        return;
+      }
+      const text = (e.clipboardData || window.clipboardData).getData('text');
+      if (!text) return;
+      e.preventDefault();
+      applyExcelPaste(text, selectedTarget);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (editingTd || state.activeTab === 'overview') return;
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+      if (!selectedTarget) return;
+
+      // Ctrl+C / Cmd+C
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') {
+        const sheet = sheetMap[state.activeTab];
+        const model = sheet.models.find(m => m.name === selectedTarget.model);
+        if (!model) return;
+        const info = getMonthDays(state.month);
+        const comp = computeModelRows(state.activeTab, model, info.total);
+        const c = comp[selectedTarget.row];
+        if (!c) return;
+        const copyVal = selectedTarget.type === 'init' ? c.initInv : (c.vals[selectedTarget.day - 1] ?? '');
+        const str = String(copyVal);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(str).then(() => showToast(`복사됨: ${str}`));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = str;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(`복사됨: ${str}`);
+        }
+      } else if (e.key === 'Delete' || e.key === 'Backspace') {
+        if (selectedTarget.type === 'inv') return;
+        e.preventDefault();
+        if (selectedTarget.type === 'init') {
+          state.initInvs[`${state.month}|${state.activeTab}|${selectedTarget.row}`] = 0;
+        } else {
+          delete state.values[`${state.month}|${state.activeTab}|${selectedTarget.row}|${selectedTarget.day}`];
+        }
+        persist();
+        renderSheetGrid();
+      } else if (e.key === 'Enter' || e.key === 'F2') {
+        if (selectedTarget.type === 'inv') return;
+        e.preventDefault();
+        const td = document.querySelector(`#excelTbody td[data-row="${selectedTarget.row}"][data-type="${selectedTarget.type}"]` + (selectedTarget.type === 'day' ? `[data-day="${selectedTarget.day}"]` : ''));
+        if (td) openInlineEditor(td);
+      }
+    });
+
+    // Keep selection highlight after re-render
+    const _origRenderGrid = renderSheetGrid;
+    renderSheetGrid = function() {
+      _origRenderGrid();
+      if (selectedTarget) {
+        const sel = selectedTarget.type === 'init'
+          ? `#excelTbody td[data-type="init"][data-row="${selectedTarget.row}"]`
+          : `#excelTbody td[data-type="${selectedTarget.type}"][data-row="${selectedTarget.row}"][data-day="${selectedTarget.day}"]`;
+        const el = document.querySelector(sel);
+        if (el) el.classList.add('cell-selected');
+      }
+    };
+
+    let pendingDelSheetIdx = null;
+
+    function renderTabBar() {
+      const bar = document.getElementById('tabBar');
+      if (!bar) return;
+      let html = `<button type="button" data-tab="overview" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition ${state.activeTab === 'overview' ? 'tab-active' : 'tab-inactive'}">월간 요약</button>`;
+      DATA.templates.forEach(s => {
+        const cls = state.activeTab === s.name ? 'tab-active' : 'tab-inactive';
+        html += `<button type="button" data-tab="${s.name.replace(/"/g, '&quot;')}" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition ${cls}">${s.name}</button>`;
+      });
+      html += `<button type="button" id="openSheetModalBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition" title="고객사(시트) 추가·수정·삭제">+ 고객사</button>`;
+      bar.innerHTML = html;
+    }
+
+    document.getElementById('tabBar').addEventListener('click', (e) => {
+      if (e.target.closest('#openSheetModalBtn')) {
+        openSheetModal();
+        return;
+      }
+      const btn = e.target.closest('button.tab-btn[data-tab]');
+      if (btn) switchTab(btn.dataset.tab);
+    });
+
+    function openSheetModal() {
+      pendingDelSheetIdx = null;
+      document.getElementById('newSheetName').value = '';
+      document.getElementById('newSheetFirstModel').value = '';
+      renderSheetList();
+      document.getElementById('sheetModal').classList.remove('hidden');
+    }
+
+    function closeSheetModal() {
+      document.getElementById('sheetModal').classList.add('hidden');
+      renderTabBar();
+      if (state.activeTab === 'overview') renderOverview();
+      else if (sheetMap[state.activeTab]) renderSheetGrid();
+      else switchTab('overview');
+    }
+
+    function renderSheetList() {
+      const box = document.getElementById('sheetListContainer');
+      if (!box) return;
+      box.innerHTML = '';
+      DATA.templates.forEach((s, idx) => {
+        const row = document.createElement('div');
+        row.className = 'p-2.5 flex items-center gap-2 bg-white hover:bg-slate-50';
+        row.innerHTML = `
+          <span class="text-[11px] font-semibold text-slate-400 w-4 text-center shrink-0">${idx + 1}</span>
+          <input type="text" value="${s.name.replace(/"/g, '&quot;')}" data-edit-sheet="${idx}" class="flex-1 min-w-0 border border-slate-200 rounded-md px-2 py-1 text-xs font-medium text-slate-800 outline-none focus:border-emerald-500" />
+          <span class="text-[10px] text-slate-400 shrink-0">${s.models.length}기종</span>
+          <button type="button" data-save-sheet="${idx}" class="px-2 py-1 rounded text-[11px] font-semibold bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 transition shrink-0">수정</button>
+          ${pendingDelSheetIdx === idx
+            ? `<button type="button" data-confirm-del-sheet="${idx}" class="px-2 py-1 rounded text-[11px] font-semibold bg-rose-600 text-white shrink-0">확인</button>
+               <button type="button" data-cancel-del-sheet="1" class="px-1.5 py-1 rounded text-[11px] text-slate-500 hover:bg-slate-100 shrink-0">취소</button>`
+            : `<button type="button" data-del-sheet="${idx}" class="px-2 py-1 rounded text-[11px] font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 transition shrink-0">삭제</button>`
+          }
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    document.getElementById('closeSheetModalBtn').addEventListener('click', closeSheetModal);
+    document.getElementById('doneSheetModalBtn').addEventListener('click', closeSheetModal);
+
+    document.getElementById('addSheetConfirmBtn').addEventListener('click', () => {
+      const name = document.getElementById('newSheetName').value.trim();
+      const firstModel = document.getElementById('newSheetFirstModel').value.trim() || '신규기종 1';
+      if (!name) { showToast('추가할 고객사명을 입력해 주세요.'); return; }
+      if (DATA.templates.some(s => s.name === name)) { showToast('이미 같은 이름의 고객사가 있습니다.'); return; }
+      const newSheet = { name, models: [] };
+      const rows = buildRowsForTemplate('basic', newSheet, null);
+      newSheet.models.push({ name: firstModel, rows });
+      DATA.templates.push(newSheet);
+      rebuildSheetMap();
+      saveModels();
+      document.getElementById('newSheetName').value = '';
+      document.getElementById('newSheetFirstModel').value = '';
+      renderSheetList();
+      renderTabBar();
+      switchTab(name);
+      showToast(`'${name}' 고객사 시트가 추가되었습니다.`);
+    });
+
+    document.getElementById('sheetListContainer').addEventListener('click', (e) => {
+      const saveBtn = e.target.closest('button[data-save-sheet]');
+      if (saveBtn) {
+        const idx = Number(saveBtn.dataset.saveSheet);
+        const inp = document.querySelector(`input[data-edit-sheet="${idx}"]`);
+        const newName = inp ? inp.value.trim() : '';
+        if (!newName) { showToast('고객사명을 비울 수 없습니다.'); return; }
+        if (DATA.templates.some((s, i) => i !== idx && s.name === newName)) { showToast('같은 이름의 고객사가 이미 있습니다.'); return; }
+        const oldName = DATA.templates[idx].name;
+        DATA.templates[idx].name = newName;
+        // Migrate saved cell values & initial inventory keys to new sheet name
+        if (oldName !== newName) {
+          const newVals = {};
+          Object.entries(state.values).forEach(([k, v]) => {
+            const parts = k.split('|');
+            if (parts[1] === oldName) parts[1] = newName;
+            newVals[parts.join('|')] = v;
+          });
+          state.values = newVals;
+          const newInits = {};
+          Object.entries(state.initInvs).forEach(([k, v]) => {
+            const parts = k.split('|');
+            if (parts[1] === oldName) parts[1] = newName;
+            newInits[parts.join('|')] = v;
+          });
+          state.initInvs = newInits;
+          if (state.activeTab === oldName) state.activeTab = newName;
+        }
+        rebuildSheetMap();
+        persist();
+        renderSheetList();
+        renderTabBar();
+        showToast(`'${oldName}' → '${newName}' 변경 완료`);
+        return;
+      }
+
+      const delBtn = e.target.closest('button[data-del-sheet]');
+      if (delBtn) {
+        pendingDelSheetIdx = Number(delBtn.dataset.delSheet);
+        renderSheetList();
+        return;
+      }
+      if (e.target.closest('button[data-cancel-del-sheet]')) {
+        pendingDelSheetIdx = null;
+        renderSheetList();
+        return;
+      }
+      const confirmBtn = e.target.closest('button[data-confirm-del-sheet]');
+      if (confirmBtn) {
+        if (DATA.templates.length <= 1) { showToast('최소 1개 이상의 고객사 시트는 남아 있어야 합니다.'); return; }
+        const idx = Number(confirmBtn.dataset.confirmDelSheet);
+        const removed = DATA.templates.splice(idx, 1)[0];
+        pendingDelSheetIdx = null;
+        if (state.activeTab === removed.name) state.activeTab = 'overview';
+        rebuildSheetMap();
+        saveModels();
+        renderSheetList();
+        renderTabBar();
+        if (state.activeTab === 'overview') renderOverview();
+        showToast(`'${removed.name}' 고객사가 삭제되었습니다.`);
+      }
+    });
+    document.getElementById('monthPicker').addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      state.month = e.target.value;
+      persist();
+      updateHeaderMonth();
+      if (state.activeTab === 'overview') renderOverview();
+      else renderSheetGrid();
+    });
+
+    let pendingDeleteIdx = null;
+    let expandedModelIdx = null;
+
+    function buildRowsForTemplate(tplKey, sheet, shiftVal) {
+      let id = getNextRowId(sheet);
+      const sv = shiftVal ? Number(shiftVal) : null;
+      if (tplKey === 'mach') {
+        return [
+          { row: id++, item: '생산계획 (입력)', shift: null, isInv: false, isPlan: true, initInv: 0 },
+          { row: id++, item: '선삭소재 입고', shift: sv, isInv: false, initInv: 0 },
+          { row: id++, item: '선삭완료 재고 (수식)', shift: null, isInv: true, initInv: 0 },
+          { row: id++, item: '드릴, 보링 실적', shift: null, isInv: false, initInv: 0 },
+          { row: id++, item: '납품', shift: null, isInv: false, initInv: 0 },
+          { row: id++, item: '완성재고 (수식)', shift: null, isInv: true, initInv: 0 }
+        ];
+      } else if (tplKey === 'defect') {
+        return [
+          { row: id++, item: '생산계획 (입력)', shift: null, isInv: false, isPlan: true, initInv: 0 },
+          { row: id++, item: '원소재 입고 (입력)', shift: null, isInv: false, initInv: 0 },
+          { row: id++, item: '원소재불량 실적 (입력)', shift: null, isInv: false, initInv: 0 },
+          { row: id++, item: '원소재 재고 (수식)', shift: null, isInv: true, initInv: 0 },
+          { row: id++, item: '가공 실적 (입력)', shift: sv, isInv: false, initInv: 0 },
+          { row: id++, item: '가공불량 실적 (입력)', shift: null, isInv: false, initInv: 0 },
+          { row: id++, item: '납품 (입력)', shift: null, isInv: false, initInv: 0 },
+          { row: id++, item: '완성재고 (수식)', shift: null, isInv: true, initInv: 0 }
+        ];
+      }
+      return [
+        { row: id++, item: '생산계획 (입력)', shift: null, isInv: false, isPlan: true, initInv: 0 },
+        { row: id++, item: '소재입고', shift: null, isInv: false, initInv: 0 },
+        { row: id++, item: '소재 재고 (수식)', shift: null, isInv: true, initInv: 0 },
+        { row: id++, item: '가공 실적 (입력)', shift: sv, isInv: false, initInv: 0 },
+        { row: id++, item: '납품', shift: null, isInv: false, initInv: 0 },
+        { row: id++, item: '완성재고 (수식)', shift: null, isInv: true, initInv: 0 }
+      ];
+    }
+
+    function openModelModal() {
+      if (state.activeTab === 'overview') return;
+      pendingDeleteIdx = null;
+      expandedModelIdx = null;
+      document.getElementById('modalSheetName').textContent = state.activeTab;
+      document.getElementById('newModelName').value = '';
+      document.getElementById('newModelShift').value = '';
+      renderModelList();
+      document.getElementById('modelModal').classList.remove('hidden');
+    }
+
+    function closeModelModal() {
+      document.getElementById('modelModal').classList.add('hidden');
+      const sheet = sheetMap[state.activeTab];
+      if (sheet) {
+        const prev = document.getElementById('modelFilter').value;
+        populateModelFilter(sheet);
+        if (prev === '__ALL__' || sheet.models.some(m => m.name === prev)) {
+          document.getElementById('modelFilter').value = prev;
+        }
+        renderSheetGrid();
+      }
+    }
+
+    function renderModelList() {
+      const sheet = sheetMap[state.activeTab];
+      const container = document.getElementById('modelListContainer');
+      if (!sheet) return;
+      container.innerHTML = '';
+
+      if (sheet.models.length === 0) {
+        container.innerHTML = '<div class="p-4 text-center text-xs text-slate-400">등록된 기종이 없습니다. 위에서 새 기종을 추가해 주세요.</div>';
+        return;
+      }
+
+      sheet.models.forEach((m, idx) => {
+        const shiftRow = m.rows.find(r => typeof r.shift === 'number');
+        const shiftVal = shiftRow ? shiftRow.shift : '';
+        const isExpanded = expandedModelIdx === idx;
+        const wrap = document.createElement('div');
+        wrap.className = 'bg-white';
+
+        const rowHtml = `
+          <div class="p-2.5 sm:px-3 flex flex-wrap items-center gap-2 hover:bg-slate-50">
+            <span class="text-[11px] font-semibold text-slate-400 w-5 text-center">${idx + 1}</span>
+            <input type="text" value="${m.name.replace(/"/g, '&quot;')}" data-edit-name="${idx}" class="flex-1 min-w-[120px] border border-slate-200 rounded-md px-2 py-1 text-xs font-medium text-slate-800 outline-none focus:border-blue-500" />
+            <input type="number" value="${shiftVal}" placeholder="SHIFT" data-edit-shift="${idx}" class="w-16 border border-slate-200 rounded-md px-2 py-1 text-xs text-right text-slate-700 outline-none focus:border-blue-500" />
+            ${DATA.templates.length > 1 ? `
+              <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-md px-1 py-0.5">
+                <select data-move-target="${idx}" class="text-[11px] bg-transparent text-slate-700 outline-none max-w-[92px]">
+                  ${DATA.templates.filter(s => s.name !== state.activeTab).map(s => `<option value="${s.name.replace(/"/g, '&quot;')}">${s.name}</option>`).join('')}
+                </select>
+                <button type="button" data-move-model="${idx}" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 hover:bg-amber-500 hover:text-white text-amber-800 transition shrink-0">이동</button>
+              </div>
+            ` : ''}
+            <button type="button" data-toggle-items="${idx}" class="px-2 py-1 rounded-md text-[11px] font-semibold ${isExpanded ? 'bg-indigo-600 text-white' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700'} transition">항목(${m.rows.length})</button>
+            <button type="button" data-save-idx="${idx}" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-700 transition">수정</button>
+            ${pendingDeleteIdx === idx
+              ? `<button type="button" data-confirm-del="${idx}" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">삭제 확인</button>
+                 <button type="button" data-cancel-del="1" class="px-2 py-1 rounded-md text-[11px] text-slate-500 hover:bg-slate-100">취소</button>`
+              : `<button type="button" data-del-idx="${idx}" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 transition">삭제</button>`
+            }
+          </div>
+        `;
+
+        let itemsHtml = '';
+        if (isExpanded) {
+          const itemRowsHtml = m.rows.map((r, rIdx) => {
+            const typeVal = r.isPlan ? 'plan' : (r.isInv ? 'inv' : 'input');
+            return `
+              <div class="p-2 bg-white border border-slate-200 rounded-lg space-y-1.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold text-slate-400 w-4 text-center shrink-0">${rIdx + 1}</span>
+                  <input type="text" value="${r.item.replace(/"/g, '&quot;')}" data-item-name="${idx}:${rIdx}" class="flex-1 min-w-0 border border-slate-300 rounded px-2 py-1 text-xs text-slate-800 outline-none focus:border-blue-500" />
+                  <select data-item-type="${idx}:${rIdx}" class="w-28 shrink-0 border border-slate-300 rounded px-1.5 py-1 text-[11px] bg-slate-50 text-slate-700 outline-none">
+                    <option value="input" ${typeVal === 'input' ? 'selected' : ''}>입력</option>
+                    <option value="inv" ${typeVal === 'inv' ? 'selected' : ''}>재고(수식)</option>
+                    <option value="plan" ${typeVal === 'plan' ? 'selected' : ''}>생산계획</option>
+                  </select>
+                </div>
+                <div class="flex items-center justify-between gap-1.5 pl-5">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] text-slate-500">SHIFT</span>
+                    <input type="number" value="${r.shift ?? ''}" placeholder="-" data-item-shift="${idx}:${rIdx}" class="w-16 border border-slate-300 rounded px-1.5 py-0.5 text-[11px] text-right outline-none focus:border-blue-500" />
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" data-save-item="${idx}:${rIdx}" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-600 hover:bg-blue-700 text-white transition">저장</button>
+                    <button type="button" data-move-up="${idx}:${rIdx}" class="px-1.5 py-0.5 rounded text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 ${rIdx === 0 ? 'opacity-30 pointer-events-none' : ''}" title="위로">↑</button>
+                    <button type="button" data-move-dn="${idx}:${rIdx}" class="px-1.5 py-0.5 rounded text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 ${rIdx === m.rows.length - 1 ? 'opacity-30 pointer-events-none' : ''}" title="아래로">↓</button>
+                    <button type="button" data-del-item="${idx}:${rIdx}" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 transition">삭제</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          itemsHtml = `
+            <div class="bg-slate-50 border-t border-slate-200 px-3 py-3 space-y-2">
+              <div class="text-[11px] font-bold text-slate-600">공정 항목 편집 (${m.name})</div>
+              <div class="space-y-1.5">${itemRowsHtml}</div>
+              <div class="pt-2 mt-2 border-t border-slate-200 space-y-1.5">
+                <div class="flex items-center gap-1.5">
+                  <input type="text" id="newItemName_${idx}" placeholder="새 항목명 (예: 열처리 실적 (입력))" class="flex-1 min-w-0 border border-indigo-200 rounded px-2 py-1 text-xs bg-white outline-none focus:border-indigo-500" />
+                  <select id="newItemType_${idx}" class="w-28 shrink-0 border border-indigo-200 rounded px-1.5 py-1 text-[11px] bg-white outline-none">
+                    <option value="input">입력</option>
+                    <option value="inv">재고(수식)</option>
+                    <option value="plan">생산계획</option>
+                  </select>
+                </div>
+                <div class="flex items-center justify-between gap-1.5">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] text-slate-500">SHIFT</span>
+                    <input type="number" id="newItemShift_${idx}" placeholder="-" class="w-16 border border-indigo-200 rounded px-1.5 py-0.5 text-[11px] text-right bg-white outline-none" />
+                  </div>
+                  <button type="button" data-add-item="${idx}" class="px-3 py-1 rounded text-[11px] font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">+ 항목 추가</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        wrap.innerHTML = rowHtml + itemsHtml;
+        container.appendChild(wrap);
+      });
+    }
+
+    document.getElementById('manageModelsBtn').addEventListener('click', openModelModal);
+    document.getElementById('closeModelModalBtn').addEventListener('click', closeModelModal);
+    document.getElementById('doneModelModalBtn').addEventListener('click', closeModelModal);
+
+    document.getElementById('addModelConfirmBtn').addEventListener('click', () => {
+      const sheet = sheetMap[state.activeTab];
+      if (!sheet) return;
+      const name = document.getElementById('newModelName').value.trim();
+      const shift = document.getElementById('newModelShift').value.trim();
+      const tpl = document.getElementById('newModelTemplate').value;
+      if (!name) { showToast('기종명을 입력해 주세요.'); return; }
+      if (sheet.models.some(m => m.name === name)) { showToast('이미 같은 이름의 기종이 있습니다.'); return; }
+
+      const newModel = { name, rows: buildRowsForTemplate(tpl, sheet, shift) };
+      sheet.models.push(newModel);
+      saveModels();
+      document.getElementById('newModelName').value = '';
+      document.getElementById('newModelShift').value = '';
+      renderModelList();
+      populateModelFilter(sheet);
+      document.getElementById('modelFilter').value = name;
+      renderSheetGrid();
+      showToast(`'${name}' 기종이 추가되었습니다.`);
+    });
+
+    document.getElementById('modelListContainer').addEventListener('change', (e) => {
+      const sheet = sheetMap[state.activeTab];
+      if (!sheet) return;
+      const t = e.target;
+      const key = t.dataset.itemName || t.dataset.itemType || t.dataset.itemShift;
+      if (!key) return;
+      const [mIdx, rIdx] = key.split(':').map(Number);
+      const rObj = sheet.models[mIdx] && sheet.models[mIdx].rows[rIdx];
+      if (!rObj) return;
+      if (t.dataset.itemName) {
+        if (t.value.trim()) rObj.item = t.value.trim();
+      } else if (t.dataset.itemType) {
+        rObj.isInv = t.value === 'inv';
+        rObj.isPlan = t.value === 'plan';
+      } else if (t.dataset.itemShift) {
+        const sRaw = t.value.trim();
+        rObj.shift = sRaw === '' ? null : (Number.isNaN(Number(sRaw)) ? null : Number(sRaw));
+      }
+      saveModels();
+      renderSheetGrid();
+    });
+
+    document.getElementById('modelListContainer').addEventListener('click', (e) => {
+      const sheet = sheetMap[state.activeTab];
+      if (!sheet) return;
+
+      const moveModelBtn = e.target.closest('button[data-move-model]');
+      if (moveModelBtn) {
+        const idx = Number(moveModelBtn.dataset.moveModel);
+        const sel = document.querySelector(`select[data-move-target="${idx}"]`);
+        const targetSheetName = sel ? sel.value : '';
+        const targetSheet = sheetMap[targetSheetName];
+        if (!targetSheet || targetSheetName === state.activeTab) return;
+
+        const srcSheetName = state.activeTab;
+        const movingModel = sheet.models[idx];
+        if (!movingModel) return;
+
+        // Ensure unique model name in target sheet
+        let finalName = movingModel.name;
+        if (targetSheet.models.some(m => m.name === finalName)) {
+          showToast(`'${targetSheetName}'에 이미 '${finalName}' 기종이 있습니다.`);
+          return;
+        }
+
+        // Allocate fresh non-colliding row IDs in target sheet and migrate all saved values & initInvs
+        let nextId = getNextRowId(targetSheet);
+        const idMap = {};
+        movingModel.rows.forEach(r => {
+          idMap[r.row] = nextId;
+          r.row = nextId++;
+        });
+
+        const newVals = {};
+        Object.entries(state.values).forEach(([k, v]) => {
+          const parts = k.split('|'); // month|sheet|row|day
+          if (parts[1] === srcSheetName && Object.prototype.hasOwnProperty.call(idMap, parts[2])) {
+            parts[1] = targetSheetName;
+            parts[2] = String(idMap[parts[2]]);
+            newVals[parts.join('|')] = v;
+          } else {
+            newVals[k] = v;
+          }
+        });
+        state.values = newVals;
+
+        const newInits = {};
+        Object.entries(state.initInvs).forEach(([k, v]) => {
+          const parts = k.split('|'); // month|sheet|row
+          if (parts[1] === srcSheetName && Object.prototype.hasOwnProperty.call(idMap, parts[2])) {
+            parts[1] = targetSheetName;
+            parts[2] = String(idMap[parts[2]]);
+            newInits[parts.join('|')] = v;
+          } else {
+            newInits[k] = v;
+          }
+        });
+        state.initInvs = newInits;
+
+        // Move model object
+        sheet.models.splice(idx, 1);
+        movingModel.name = finalName;
+        targetSheet.models.push(movingModel);
+
+        expandedModelIdx = null;
+        pendingDeleteIdx = null;
+        persist();
+        renderModelList();
+        populateModelFilter(sheet);
+        renderSheetGrid();
+        showToast(`'${finalName}' 기종을 '${targetSheetName}'(으)로 이동했습니다.`);
+        return;
+      }
+
+      const toggleItemsBtn = e.target.closest('button[data-toggle-items]');
+      if (toggleItemsBtn) {
+        const idx = Number(toggleItemsBtn.dataset.toggleItems);
+        expandedModelIdx = expandedModelIdx === idx ? null : idx;
+        renderModelList();
+        return;
+      }
+
+      const addItemBtn = e.target.closest('button[data-add-item]');
+      if (addItemBtn) {
+        const idx = Number(addItemBtn.dataset.addItem);
+        const nameEl = document.getElementById(`newItemName_${idx}`);
+        const typeEl = document.getElementById(`newItemType_${idx}`);
+        const shiftEl = document.getElementById(`newItemShift_${idx}`);
+        const newItemName = nameEl ? nameEl.value.trim() : '';
+        if (!newItemName) { showToast('추가할 항목명을 입력해 주세요.'); return; }
+        const tVal = typeEl ? typeEl.value : 'input';
+        const sVal = shiftEl && shiftEl.value.trim() !== '' ? Number(shiftEl.value.trim()) : null;
+        sheet.models[idx].rows.push({
+          row: getNextRowId(sheet),
+          item: newItemName,
+          shift: Number.isNaN(sVal) ? null : sVal,
+          isInv: tVal === 'inv',
+          isPlan: tVal === 'plan',
+          initInv: 0
+        });
+        saveModels();
+        renderModelList();
+        renderSheetGrid();
+        showToast(`'${newItemName}' 항목이 추가되었습니다.`);
+        return;
+      }
+
+      const saveItemBtn = e.target.closest('button[data-save-item]');
+      if (saveItemBtn) {
+        const [mIdx, rIdx] = saveItemBtn.dataset.saveItem.split(':').map(Number);
+        const nInp = document.querySelector(`input[data-item-name="${mIdx}:${rIdx}"]`);
+        const tSel = document.querySelector(`select[data-item-type="${mIdx}:${rIdx}"]`);
+        const sInp = document.querySelector(`input[data-item-shift="${mIdx}:${rIdx}"]`);
+        const newName = nInp ? nInp.value.trim() : '';
+        if (!newName) { showToast('항목명을 비울 수 없습니다.'); return; }
+        const rObj = sheet.models[mIdx].rows[rIdx];
+        rObj.item = newName;
+        rObj.isInv = tSel.value === 'inv';
+        rObj.isPlan = tSel.value === 'plan';
+        const sRaw = sInp.value.trim();
+        rObj.shift = sRaw === '' ? null : (Number.isNaN(Number(sRaw)) ? null : Number(sRaw));
+        saveModels();
+        renderModelList();
+        renderSheetGrid();
+        showToast(`'${newName}' 항목이 수정되었습니다.`);
+        return;
+      }
+
+      const delItemBtn = e.target.closest('button[data-del-item]');
+      if (delItemBtn) {
+        const [mIdx, rIdx] = delItemBtn.dataset.delItem.split(':').map(Number);
+        if (sheet.models[mIdx].rows.length <= 1) { showToast('최소 1개 이상의 항목은 남아 있어야 합니다.'); return; }
+        const removed = sheet.models[mIdx].rows.splice(rIdx, 1)[0];
+        saveModels();
+        renderModelList();
+        renderSheetGrid();
+        showToast(`'${removed.item}' 항목이 삭제되었습니다.`);
+        return;
+      }
+
+      const upBtn = e.target.closest('button[data-move-up]');
+      if (upBtn) {
+        const [mIdx, rIdx] = upBtn.dataset.moveUp.split(':').map(Number);
+        if (rIdx > 0) {
+          const arr = sheet.models[mIdx].rows;
+          [arr[rIdx - 1], arr[rIdx]] = [arr[rIdx], arr[rIdx - 1]];
+          saveModels();
+          renderModelList();
+          renderSheetGrid();
+        }
+        return;
+      }
+
+      const dnBtn = e.target.closest('button[data-move-dn]');
+      if (dnBtn) {
+        const [mIdx, rIdx] = dnBtn.dataset.moveDn.split(':').map(Number);
+        const arr = sheet.models[mIdx].rows;
+        if (rIdx < arr.length - 1) {
+          [arr[rIdx], arr[rIdx + 1]] = [arr[rIdx + 1], arr[rIdx]];
+          saveModels();
+          renderModelList();
+          renderSheetGrid();
+        }
+        return;
+      }
+
+      const saveBtn = e.target.closest('button[data-save-idx]');
+      if (saveBtn) {
+        const idx = Number(saveBtn.dataset.saveIdx);
+        const nameInp = document.querySelector(`input[data-edit-name="${idx}"]`);
+        const shiftInp = document.querySelector(`input[data-edit-shift="${idx}"]`);
+        const newName = nameInp.value.trim();
+        if (!newName) { showToast('기종명을 비울 수 없습니다.'); return; }
+        const dup = sheet.models.some((m, i) => i !== idx && m.name === newName);
+        if (dup) { showToast('동일한 기종명이 이미 존재합니다.'); return; }
+        sheet.models[idx].name = newName;
+        const sv = shiftInp.value.trim();
+        const shiftNum = sv === '' ? null : Number(sv);
+        const shiftRow = sheet.models[idx].rows.find(r => typeof r.shift === 'number') || sheet.models[idx].rows.find(r => !r.isInv && !r.isPlan && (r.item.includes('실적') || r.item.includes('입고')));
+        if (shiftRow) shiftRow.shift = Number.isNaN(shiftNum) ? null : shiftNum;
+        saveModels();
+        renderModelList();
+        const _curSel = document.getElementById('modelFilter').value;
+        populateModelFilter(sheet);
+        if (_curSel === '__ALL__' || sheet.models.some(m => m.name === _curSel)) {
+          document.getElementById('modelFilter').value = _curSel;
+        }
+        renderSheetGrid();
+        showToast(`'${newName}' 수정이 저장되었습니다.`);
+        return;
+      }
+
+      const delBtn = e.target.closest('button[data-del-idx]');
+      if (delBtn) {
+        pendingDeleteIdx = Number(delBtn.dataset.delIdx);
+        renderModelList();
+        return;
+      }
+
+      const cancelBtn = e.target.closest('button[data-cancel-del]');
+      if (cancelBtn) {
+        pendingDeleteIdx = null;
+        renderModelList();
+        return;
+      }
+
+      const confirmBtn = e.target.closest('button[data-confirm-del]');
+      if (confirmBtn) {
+        const idx = Number(confirmBtn.dataset.confirmDel);
+        const removed = sheet.models.splice(idx, 1)[0];
+        pendingDeleteIdx = null;
+        saveModels();
+        renderModelList();
+        populateModelFilter(sheet);
+        renderSheetGrid();
+        showToast(`'${removed.name}' 기종이 삭제되었습니다.`);
+      }
+    });
+
+    document.getElementById('restoreModelsBtn').addEventListener('click', () => {
+      const defSheet = DEFAULT_TEMPLATES_SNAPSHOT.find(s => s.name === state.activeTab);
+      if (!defSheet) return;
+      const sheet = sheetMap[state.activeTab];
+      sheet.models = JSON.parse(JSON.stringify(defSheet.models));
+      pendingDeleteIdx = null;
+      saveModels();
+      renderModelList();
+      populateModelFilter(sheet);
+      renderSheetGrid();
+      showToast(`${state.activeTab} 기본 기종 목록으로 복원했습니다.`);
+    });
+
+    document.getElementById('modelFilter').addEventListener('change', renderSheetGrid);
+    document.getElementById('itemSearch').addEventListener('input', renderSheetGrid);
+    document.getElementById('onlyNegToggle').addEventListener('change', renderSheetGrid);
+    document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+
+    document.getElementById('loadSeedBtn').addEventListener('click', () => {
+      let cnt = 0;
+      Object.entries(DATA.decSeedWia).forEach(([k, v]) => {
+        const [, rowNum, day] = k.split('|');
+        state.values[`${state.month}|위아생산|${rowNum}|${day}`] = v;
+        cnt++;
+      });
+      persist();
+      renderSheetGrid();
+      showToast(`엑셀 기존 12월 실적 ${cnt}건을 불러왔습니다.`);
+    });
+
+    document.getElementById('clearMonthBtn').addEventListener('click', () => {
+      const prefix = `${state.month}|${state.activeTab}|`;
+      Object.keys(state.values).forEach(k => { if (k.startsWith(prefix)) delete state.values[k]; });
+      persist();
+      renderSheetGrid();
+      showToast(`${state.activeTab} (${state.month}) 입력값을 초기화했습니다.`);
+    });
+
+    updateHeaderMonth();
+    switchTab('overview');
+  </script>
+
+
+  <script>
+    (() => {
+      const DEFAULT_PIN = '1234';
+      const DEFAULT_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+      const PIN_STORAGE_KEY = 'prod_plan_pin_hash_v1';
+      const SESSION_UNLOCK_KEY = 'prod_plan_unlocked_session_v1';
+
+      const gate = document.getElementById('authGate');
+      const form = document.getElementById('authForm');
+      const pinInput = document.getElementById('authPinInput');
+      const errEl = document.getElementById('authError');
+      const toggleChangeBtn = document.getElementById('togglePassChangeBtn');
+      const changePanel = document.getElementById('passChangePanel');
+      const newPinInput = document.getElementById('newPinInput');
+      const confirmPinInput = document.getElementById('confirmPinInput');
+      const saveNewPinBtn = document.getElementById('saveNewPinBtn');
+      const resetPinBtn = document.getElementById('resetDefaultPinBtn');
+
+      async function sha256Hex(text) {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = new TextEncoder().encode(text);
+          const digest = await window.crypto.subtle.digest('SHA-256', buf);
+          return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        let h = 2166136261;
+        for (let i = 0; i < text.length; i++) {
+          h ^= text.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return 'fnv1a_' + (h >>> 0).toString(16);
+      }
+
+      function getStoredHash() {
+        try { return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_HASH; } catch (_) { return DEFAULT_HASH; }
+      }
+
+      function setStoredHash(hash) {
+        try { localStorage.setItem(PIN_STORAGE_KEY, hash); } catch (_) {}
+      }
+
+      function unlock() {
+        try { sessionStorage.setItem(SESSION_UNLOCK_KEY, '1'); } catch (_) {}
+        gate.classList.add('is-unlocked');
+        errEl.classList.add('hidden');
+      }
+
+      function lock() {
+        try { sessionStorage.removeItem(SESSION_UNLOCK_KEY); } catch (_) {}
+        gate.classList.remove('is-unlocked');
+        pinInput.value = '';
+        setTimeout(() => pinInput.focus(), 50);
+      }
+
+      const headerFlex = document.querySelector('header .flex.flex-wrap.items-center.gap-2');
+      if (headerFlex && !document.getElementById('manualLockBtn')) {
+        const lockBtn = document.createElement('button');
+        lockBtn.type = 'button';
+        lockBtn.id = 'manualLockBtn';
+        lockBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition';
+        lockBtn.textContent = '잠금';
+        lockBtn.addEventListener('click', lock);
+        headerFlex.appendChild(lockBtn);
+      }
+
+      let alreadyUnlocked = false;
+      try { alreadyUnlocked = sessionStorage.getItem(SESSION_UNLOCK_KEY) === '1'; } catch (_) {}
+      if (alreadyUnlocked) {
+        gate.classList.add('is-unlocked');
+      } else {
+        setTimeout(() => pinInput.focus(), 50);
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const entered = pinInput.value.trim();
+        const stored = getStoredHash();
+        const enteredHash = await sha256Hex(entered);
+        if (enteredHash === stored || (stored === DEFAULT_HASH && entered === DEFAULT_PIN)) {
+          unlock();
+        } else {
+          errEl.textContent = '비밀번호가 일치하지 않습니다. (초기 비밀번호: 1234)';
+          errEl.classList.remove('hidden');
+          pinInput.select();
+        }
+      });
+
+      toggleChangeBtn.addEventListener('click', () => {
+        changePanel.classList.toggle('hidden');
+        newPinInput.value = '';
+        confirmPinInput.value = '';
+        newPinInput.focus();
+      });
+
+      saveNewPinBtn.addEventListener('click', async () => {
+        const p1 = newPinInput.value.trim();
+        const p2 = confirmPinInput.value.trim();
+        if (!p1) {
+          errEl.textContent = '새 비밀번호를 입력해 주세요.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (p1 !== p2) {
+          errEl.textContent = '새 비밀번호 확인이 일치하지 않습니다.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        setStoredHash(await sha256Hex(p1));
+        changePanel.classList.add('hidden');
+        errEl.classList.add('hidden');
+        alert('비밀번호가 변경되었습니다.');
+      });
+
+      resetPinBtn.addEventListener('click', () => {
+        try { localStorage.removeItem(PIN_STORAGE_KEY); } catch (_) {}
+        errEl.classList.add('hidden');
+        pinInput.value = DEFAULT_PIN;
+        alert('비밀번호가 초기값(1234)으로 초기화되었습니다.');
+      });
+    })();
+  </script>
+
+</body>
+</html>
