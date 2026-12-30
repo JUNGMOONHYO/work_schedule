@@ -756,261 +756,2938 @@
   <script>
     const DATA = {
       templates: [
-        {
-          name: "위아생산",
-          models: [
-            {
-              name: "C1XX CASE",
-              rows: [
-                { row: 400, item: "생산계획", shift: null, isInv: false, isPlan: true, initInv: 0 },
-                { row: 4, item: "소재 입고", shift: null, isInv: false, initInv: 0 },
-                { row: 401, item: "소재 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 5, item: "소재 재고", shift: null, isInv: true, initInv: 1460 },
-                { row: 405, item: "선삭가공 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 406, item: "선삭 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 407, item: "선삭완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 6, item: "보링구삭 실적", shift: 260, isInv: false, initInv: 0 },
-                { row: 402, item: "보링구삭 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 7, item: "보링구삭 완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 403, item: "검사 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 404, item: "검사 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 9, item: "최종완성 재고", shift: null, isInv: true, initInv: 62 },
-                { row: 8, item: "납품", shift: null, isInv: false, initInv: 0 }
-              ]
-            },
-            {
-              name: "RAM 1500",
-              rows: [
-                { row: 1000, item: "생산계획", shift: null, isInv: false, isPlan: true, initInv: 0 },
-                { row: 10, item: "소재 입고", shift: null, isInv: false, initInv: 0 },
-                { row: 1001, item: "소재 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 11, item: "소재 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 1006, item: "선삭가공 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 1007, item: "선삭 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 1008, item: "선삭완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 12, item: "보링구삭 실적", shift: 70, isInv: false, initInv: 0 },
-                { row: 1002, item: "보링구삭 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 1003, item: "보링구삭 완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 1004, item: "검사 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 1005, item: "검사 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 14, item: "최종완성 재고", shift: null, isInv: true, initInv: 669 },
-                { row: 13, item: "납품", shift: null, isInv: false, initInv: 0 }
-              ]
-            },
-            {
-              name: "C1XX SHAFT",
-              rows: [
-                { row: 15, item: "소재 입고", shift: null, isInv: false, initInv: 0 },
-                { row: 1501, item: "소재 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 16, item: "소재 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 17, item: "선삭 실적", shift: 100, isInv: false, initInv: 0 },
-                { row: 1502, item: "선삭 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 1503, item: "선삭완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 18, item: "기어세퍼 실적", shift: 130, isInv: false, initInv: 0 },
-                { row: 1504, item: "기어세퍼 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 1505, item: "기어세퍼 완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 1506, item: "검사 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 1507, item: "검사 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 20, item: "최종완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 19, item: "납품", shift: null, isInv: false, initInv: 0 }
-              ]
-            },
-            {
-              name: "E2 SHAFT",
-              rows: [
-                { row: 21, item: "소재 입고", shift: null, isInv: false, initInv: 0 },
-                { row: 2101, item: "소재 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 2102, item: "소재 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 2103, item: "선삭 실적", shift: 100, isInv: false, initInv: 0 },
-                { row: 2104, item: "선삭 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 2105, item: "선삭완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 22, item: "기어세퍼 실적", shift: 130, isInv: false, initInv: 0 },
-                { row: 2106, item: "기어세퍼 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 2107, item: "기어세퍼 완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 2108, item: "검사 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 2109, item: "검사불량", shift: null, isInv: false, initInv: 0 },
-                { row: 24, item: "최종완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 23, item: "납품", shift: null, isInv: false, initInv: 0 }
-              ]
-            },
-            {
-              name: "XC60",
-              rows: [
-                { row: 2400, item: "생산계획 (입력)", shift: null, isInv: false, isPlan: true, initInv: 0 },
-                { row: 2401, item: "소재 입고", shift: null, isInv: false, initInv: 0 },
-                { row: 2402, item: "소재 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 2403, item: "소재 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 2404, item: "선삭 실적", shift: 85, isInv: false, initInv: 0 },
-                { row: 2405, item: "선삭불량", shift: null, isInv: false, initInv: 0 },
-                { row: 2406, item: "선삭완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 2407, item: "보링구삭 실적", shift: 95, isInv: false, initInv: 0 },
-                { row: 2408, item: "보링구삭 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 2409, item: "보링구삭 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 2414, item: "발란싱 검사실적", shift: null, isInv: false, initInv: 0 },
-                { row: 2415, item: "발란싱 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 2416, item: "발란싱완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 2410, item: "검사 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 2411, item: "검사불량", shift: null, isInv: false, initInv: 0 },
-                { row: 2412, item: "최종완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 2413, item: "납품", shift: null, isInv: false, initInv: 0 }
-              ]
-            },
-            {
-              name: "SX2 완성",
-              rows: [
-                { row: 2500, item: "생산계획", shift: null, isInv: false, isPlan: true, initInv: 0 },
-                { row: 25, item: "소재 입고", shift: null, isInv: false, initInv: 0 },
-                { row: 2501, item: "소재 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 26, item: "소재 재고", shift: null, isInv: true, initInv: 341 },
-                { row: 27, item: "선삭가공 실적", shift: 75, isInv: false, initInv: 0 },
-                { row: 2502, item: "선삭 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 2503, item: "선삭완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 28, item: "보링구삭 실적", shift: 75, isInv: false, initInv: 0 },
-                { row: 2504, item: "보링구삭 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 2505, item: "보링구삭 완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 2506, item: "검사 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 2507, item: "검사 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 30, item: "최종완성 재고", shift: null, isInv: true, initInv: 765 },
-                { row: 29, item: "납품", shift: null, isInv: false, initInv: 0 }
-              ]
-            },
-            {
-              name: "FWD 완성",
-              rows: [
-                { row: 3100, item: "생산계획", shift: null, isInv: false, isPlan: true, initInv: 0 },
-                { row: 31, item: "소재입고", shift: null, isInv: false, initInv: 0 },
-                { row: 32, item: "소재 재고", shift: null, isInv: true, initInv: 1217 },
-                { row: 33, item: "선삭 가공 실적", shift: 75, isInv: false, initInv: 0 },
-                { row: 3101, item: "선삭가공 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 3102, item: "선삭완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 34, item: "보링구삭 실적", shift: 90, isInv: false, initInv: 0 },
-                { row: 3103, item: "보링구삭 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 3104, item: "보링구삭 완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 3105, item: "발란싱 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 3106, item: "발란싱 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 3107, item: "발란싱완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 3110, item: "세척 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 3108, item: "검사 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 3111, item: "세척검사 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 3112, item: "세척완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 3109, item: "검사 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 36, item: "최종완성 재고", shift: null, isInv: true, initInv: 422 },
-                { row: 35, item: "납품", shift: null, isInv: false, initInv: 0 }
-              ]
-            },
-            {
-              name: "AWD 완성",
-              rows: [
-                { row: 3700, item: "생산계획", shift: null, isInv: false, isPlan: true, initInv: 0 },
-                { row: 37, item: "소재입고", shift: null, isInv: false, initInv: 0 },
-                { row: 38, item: "소재 재고", shift: null, isInv: true, initInv: 1337 },
-                { row: 39, item: "선삭 가공 실적", shift: 75, isInv: false, initInv: 0 },
-                { row: 3701, item: "선삭가공 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 3702, item: "선삭완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 40, item: "보링구삭 실적", shift: 85, isInv: false, initInv: 0 },
-                { row: 3703, item: "보링구삭 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 3704, item: "보링구삭 완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 3710, item: "호빙가공 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 3711, item: "호빙불량 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 3712, item: "호빙완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 3705, item: "발란싱 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 3706, item: "발란싱 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 3707, item: "발란싱완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 3708, item: "검사 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 3709, item: "검사 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 42, item: "최종완성 재고", shift: null, isInv: true, initInv: 890 },
-                { row: 41, item: "납품", shift: null, isInv: false, initInv: 0 }
-              ]
-            },
-            {
-              name: "M6CF3",
-              rows: [
-                { row: 43, item: "소재입고", shift: null, isInv: false, initInv: 0 },
-                { row: 44, item: "실적", shift: null, isInv: false, initInv: 0 },
-                { row: 45, item: "납품", shift: null, isInv: false, initInv: 0 },
-                { row: 46, item: "완성재고", shift: null, isInv: true, initInv: 0 }
-              ]
-            }
-          ]
-        },
-        {
-          name: "이튼생산",
-          models: [
-            { name: "HR PE", rows: [{ row: 4, item: "원소재 입고", shift: null, isInv: false, initInv: 0 }, { row: 5, item: "원소재불량", shift: null, isInv: false, initInv: 0 }, { row: 6, item: "원소재 재고", shift: null, isInv: true, initInv: 233 }, { row: 7, item: "선삭 실적", shift: 85, isInv: false, initInv: 0 }, { row: 8, item: "선삭불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 9, item: "선삭완성 재고", shift: null, isInv: true, initInv: 122 }, { row: 10, item: "드릴 실적", shift: 90, isInv: false, initInv: 0 }, { row: 11, item: "드릴불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 12, item: "드릴완성 재고", shift: null, isInv: true, initInv: 480 }, { row: 13, item: "보링측면 실적", shift: 180, isInv: false, initInv: 0 }, { row: 14, item: "보링측면 불량실적", shift: null, isInv: false, initInv: 0 }, { row: 101, item: "보링측면 재고", shift: null, isInv: true, initInv: 0 }, { row: 102, item: "검사 실적", shift: null, isInv: false, initInv: 0 }, { row: 103, item: "검사 불량", shift: null, isInv: false, initInv: 0 }, { row: 16, item: "최종완성 재고", shift: null, isInv: true, initInv: 866 }, { row: 15, item: "납품", shift: null, isInv: false, initInv: 0 }] },
-            { name: "PU", rows: [{ row: 18, item: "원소재 입고", shift: null, isInv: false, initInv: 0 }, { row: 19, item: "원소재불량", shift: null, isInv: false, initInv: 0 }, { row: 20, item: "원소재 재고", shift: null, isInv: true, initInv: 295 }, { row: 21, item: "선삭 실적", shift: 85, isInv: false, initInv: 0 }, { row: 22, item: "선삭불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 23, item: "선삭완성 재고", shift: null, isInv: true, initInv: 554 }, { row: 24, item: "드릴 실적", shift: 90, isInv: false, initInv: 0 }, { row: 25, item: "드릴불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 26, item: "드릴완성 재고", shift: null, isInv: true, initInv: 574 }, { row: 27, item: "보링측면 실적", shift: 180, isInv: false, initInv: 0 }, { row: 28, item: "보링측면 불량실적", shift: null, isInv: false, initInv: 0 }, { row: 201, item: "보링측면 재고", shift: null, isInv: true, initInv: 0 }, { row: 202, item: "검사 실적", shift: null, isInv: false, initInv: 0 }, { row: 203, item: "검사 불량", shift: null, isInv: false, initInv: 0 }, { row: 30, item: "최종완성 재고", shift: null, isInv: true, initInv: 121 }, { row: 29, item: "납품", shift: null, isInv: false, initInv: 0 }] },
-            { name: "M&M", rows: [{ row: 32, item: "원소재 입고", shift: null, isInv: false, initInv: 0 }, { row: 33, item: "원소재불량", shift: null, isInv: false, initInv: 0 }, { row: 34, item: "원소재 재고", shift: null, isInv: true, initInv: 0 }, { row: 35, item: "선삭 실적", shift: 85, isInv: false, initInv: 0 }, { row: 36, item: "선삭불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 37, item: "선삭완성 재고", shift: null, isInv: true, initInv: 0 }, { row: 38, item: "드릴 실적", shift: 90, isInv: false, initInv: 0 }, { row: 39, item: "드릴불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 40, item: "드릴완성 재고", shift: null, isInv: true, initInv: 0 }, { row: 41, item: "보링측면 실적", shift: 180, isInv: false, initInv: 0 }, { row: 42, item: "보링측면 불량실적", shift: null, isInv: false, initInv: 0 }, { row: 301, item: "보링측면 재고", shift: null, isInv: true, initInv: 0 }, { row: 302, item: "검사 실적", shift: null, isInv: false, initInv: 0 }, { row: 303, item: "검사 불량", shift: null, isInv: false, initInv: 0 }, { row: 44, item: "최종완성 재고", shift: null, isInv: true, initInv: 0 }, { row: 43, item: "납품", shift: null, isInv: false, initInv: 0 }] },
-            { name: "SK81", rows: [{ row: 46, item: "원소재 입고", shift: null, isInv: false, initInv: 0 }, { row: 47, item: "원소재불량", shift: null, isInv: false, initInv: 0 }, { row: 48, item: "원소재 재고", shift: null, isInv: true, initInv: 259 }, { row: 49, item: "선삭 실적", shift: 85, isInv: false, initInv: 0 }, { row: 50, item: "선삭불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 51, item: "선삭완성 재고", shift: null, isInv: true, initInv: 218 }, { row: 52, item: "드릴 실적", shift: 90, isInv: false, initInv: 0 }, { row: 53, item: "드릴불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 54, item: "드릴완성 재고", shift: null, isInv: true, initInv: 243 }, { row: 55, item: "보링측면 실적", shift: 180, isInv: false, initInv: 0 }, { row: 56, item: "보링측면 불량실적", shift: null, isInv: false, initInv: 0 }, { row: 401, item: "보링측면 재고", shift: null, isInv: true, initInv: 0 }, { row: 402, item: "검사 실적", shift: null, isInv: false, initInv: 0 }, { row: 403, item: "검사 불량", shift: null, isInv: false, initInv: 0 }, { row: 58, item: "최종완성 재고", shift: null, isInv: true, initInv: 145 }, { row: 57, item: "납품", shift: null, isInv: false, initInv: 0 }] },
-            { name: "Q100", rows: [{ row: 60, item: "원소재 입고", shift: null, isInv: false, initInv: 0 }, { row: 61, item: "원소재불량", shift: null, isInv: false, initInv: 0 }, { row: 62, item: "원소재 재고", shift: null, isInv: true, initInv: 47 }, { row: 63, item: "선삭 실적", shift: 85, isInv: false, initInv: 0 }, { row: 64, item: "선삭불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 65, item: "선삭완성 재고", shift: null, isInv: true, initInv: 0 }, { row: 66, item: "드릴 실적", shift: 90, isInv: false, initInv: 0 }, { row: 67, item: "드릴불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 68, item: "드릴완성 재고", shift: null, isInv: true, initInv: 0 }, { row: 69, item: "보링측면 실적", shift: 180, isInv: false, initInv: 0 }, { row: 70, item: "보링측면 불량실적", shift: null, isInv: false, initInv: 0 }, { row: 501, item: "보링측면 재고", shift: null, isInv: true, initInv: 0 }, { row: 502, item: "검사 실적", shift: null, isInv: false, initInv: 0 }, { row: 503, item: "검사 불량", shift: null, isInv: false, initInv: 0 }, { row: 72, item: "최종완성 재고", shift: null, isInv: true, initInv: 395 }, { row: 71, item: "납품", shift: null, isInv: false, initInv: 0 }] },
-            { name: "Q200", rows: [{ row: 74, item: "원소재 입고", shift: null, isInv: false, initInv: 0 }, { row: 75, item: "원소재불량", shift: null, isInv: false, initInv: 0 }, { row: 76, item: "원소재 재고", shift: null, isInv: true, initInv: 0 }, { row: 77, item: "선삭 실적", shift: 85, isInv: false, initInv: 0 }, { row: 78, item: "선삭불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 79, item: "선삭완성 재고", shift: null, isInv: true, initInv: 0 }, { row: 80, item: "드릴 실적", shift: 90, isInv: false, initInv: 0 }, { row: 81, item: "드릴불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 82, item: "드릴완성 재고", shift: null, isInv: true, initInv: 0 }, { row: 83, item: "보링측면 실적", shift: 180, isInv: false, initInv: 0 }, { row: 84, item: "보링측면 불량실적", shift: null, isInv: false, initInv: 0 }, { row: 601, item: "보링측면 재고", shift: null, isInv: true, initInv: 0 }, { row: 602, item: "검사 실적", shift: null, isInv: false, initInv: 0 }, { row: 603, item: "검사 불량", shift: null, isInv: false, initInv: 0 }, { row: 86, item: "최종완성 재고", shift: null, isInv: true, initInv: 369 }, { row: 85, item: "납품", shift: null, isInv: false, initInv: 0 }] },
-            { name: "K7", rows: [{ row: 88, item: "원소재 입고", shift: null, isInv: false, initInv: 0 }, { row: 89, item: "원소재불량", shift: null, isInv: false, initInv: 0 }, { row: 90, item: "원소재 재고", shift: null, isInv: true, initInv: 6 }, { row: 91, item: "선삭 실적", shift: 85, isInv: false, initInv: 0 }, { row: 92, item: "선삭불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 93, item: "선삭완성 재고", shift: null, isInv: true, initInv: 168 }, { row: 94, item: "드릴 실적", shift: 90, isInv: false, initInv: 0 }, { row: 95, item: "드릴불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 96, item: "드릴완성 재고", shift: null, isInv: true, initInv: 231 }, { row: 97, item: "보링측면 실적", shift: 180, isInv: false, initInv: 0 }, { row: 98, item: "보링측면 불량실적", shift: null, isInv: false, initInv: 0 }, { row: 701, item: "보링측면 재고", shift: null, isInv: true, initInv: 0 }, { row: 702, item: "검사 실적", shift: null, isInv: false, initInv: 0 }, { row: 703, item: "검사 불량", shift: null, isInv: false, initInv: 0 }, { row: 100, item: "최종완성 재고", shift: null, isInv: true, initInv: 908 }, { row: 99, item: "납품", shift: null, isInv: false, initInv: 0 }] },
-            { name: "LU2 RH", rows: [{ row: 102, item: "원소재 입고", shift: null, isInv: false, initInv: 0 }, { row: 103, item: "원소재불량", shift: null, isInv: false, initInv: 0 }, { row: 104, item: "원소재 재고", shift: null, isInv: true, initInv: 196 }, { row: 105, item: "선삭 실적", shift: 85, isInv: false, initInv: 0 }, { row: 106, item: "선삭불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 107, item: "선삭완성 재고", shift: null, isInv: true, initInv: 22 }, { row: 108, item: "드릴 실적", shift: 90, isInv: false, initInv: 0 }, { row: 109, item: "드릴불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 110, item: "드릴완성 재고", shift: null, isInv: true, initInv: 139 }, { row: 114, item: "보링측면 실적", shift: 180, isInv: false, initInv: 0 }, { row: 115, item: "보링측면 불량실적", shift: null, isInv: false, initInv: 0 }, { row: 801, item: "보링측면 재고", shift: null, isInv: true, initInv: 0 }, { row: 802, item: "검사 실적", shift: null, isInv: false, initInv: 0 }, { row: 803, item: "검사 불량", shift: null, isInv: false, initInv: 0 }, { row: 117, item: "최종완성 재고", shift: null, isInv: true, initInv: 0 }, { row: 116, item: "납품", shift: null, isInv: false, initInv: 0 }] },
-            { name: "LU2 LH", rows: [{ row: 119, item: "원소재 입고", shift: null, isInv: false, initInv: 0 }, { row: 120, item: "원소재불량", shift: null, isInv: false, initInv: 0 }, { row: 121, item: "원소재 재고", shift: null, isInv: true, initInv: 0 }, { row: 122, item: "선삭 실적", shift: 85, isInv: false, initInv: 0 }, { row: 123, item: "선삭불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 124, item: "선삭완성 재고", shift: null, isInv: true, initInv: 0 }, { row: 125, item: "드릴 실적", shift: 90, isInv: false, initInv: 0 }, { row: 126, item: "드릴불량 실적", shift: null, isInv: false, initInv: 0 }, { row: 127, item: "드릴완성 재고", shift: null, isInv: true, initInv: 3 }, { row: 131, item: "보링측면 실적", shift: 180, isInv: false, initInv: 0 }, { row: 132, item: "보링측면 불량실적", shift: null, isInv: false, initInv: 0 }, { row: 901, item: "보링측면 재고", shift: null, isInv: true, initInv: 0 }, { row: 902, item: "검사 실적", shift: null, isInv: false, initInv: 0 }, { row: 903, item: "검사 불량", shift: null, isInv: false, initInv: 0 }, { row: 134, item: "최종완성 재고", shift: null, isInv: true, initInv: 0 }, { row: 133, item: "납품", shift: null, isInv: false, initInv: 0 }] }
-          ]
-        },
-        {
-          name: "구보다",
-          models: [
-            {
-              name: "E41G 가공",
-              rows: [
-                { row: 4, item: "선삭소재 입고", shift: null, isInv: false, initInv: 0 },
-                { row: 401, item: "선삭불량 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 5, item: "선삭완성 재고", shift: null, isInv: true, initInv: 100 },
-                { row: 6, item: "드릴보링 실적", shift: 180, isInv: false, initInv: 0 },
-                { row: 402, item: "드릴보링 불량실적", shift: null, isInv: false, initInv: 0 },
-                { row: 403, item: "드릴보링 완성재고", shift: null, isInv: true, initInv: 0 },
-                { row: 404, item: "키홈 실적", shift: null, isInv: false, initInv: 0 },
-                { row: 405, item: "키홈 불량", shift: null, isInv: false, initInv: 0 },
-                { row: 8, item: "키홈완성 재고", shift: null, isInv: true, initInv: 118 }
-              ]
-            },
-            {
-              name: "E41G 조립",
-              rows: [
-                { row: 9, item: "E41G 키홈완성 입고", shift: null, isInv: false, initInv: 0 },
-                { row: 10, item: "E41G 키홈완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 11, item: "E41G 조립실적", shift: null, isInv: false, initInv: 0 },
-                { row: 1201, item: "E41G 조립불량", shift: null, isInv: false, initInv: 0 },
-                { row: 13, item: "E41G 조립완성 재고", shift: null, isInv: true, initInv: 58 },
-                { row: 12, item: "E41G 납품", shift: null, isInv: false, initInv: 0 },
-                { row: 1202, item: "F38A 키홈완성 입고", shift: null, isInv: false, initInv: 0 },
-                { row: 1203, item: "F38A 키홈완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 1204, item: "F38A 조립실적", shift: null, isInv: false, initInv: 0 },
-                { row: 1205, item: "F38A 조립불량", shift: null, isInv: false, initInv: 0 },
-                { row: 1206, item: "F38A 조립완성 재고", shift: null, isInv: true, initInv: 0 },
-                { row: 1207, item: "F38A 납품", shift: null, isInv: false, initInv: 0 }
-              ]
-            },
-            { name: "F39 가공", rows: [{ row: 14, item: "선삭소재 입고", shift: 180, isInv: false, initInv: 0 }, { row: 15, item: "선삭완료 재고 (수식)", shift: null, isInv: true, initInv: 300 }, { row: 16, item: "드릴, 보링 실적", shift: null, isInv: false, initInv: 0 }, { row: 17, item: "납품", shift: null, isInv: false, initInv: 0 }, { row: 18, item: "완성재고 (수식)", shift: null, isInv: true, initInv: 327 }] },
-            { name: "F39 조립", rows: [{ row: 19, item: "드릴완료 입고 (수식)", shift: 250, isInv: false, initInv: 0 }, { row: 20, item: "드릴완료 재고 (수식)", shift: null, isInv: true, initInv: 300 }, { row: 21, item: "조립 실적", shift: null, isInv: false, initInv: 0 }, { row: 22, item: "납품", shift: null, isInv: false, initInv: 0 }, { row: 23, item: "완성재고 (수식)", shift: null, isInv: true, initInv: 0 }] },
-            { name: "E52 가공", rows: [{ row: 24, item: "선삭소재 입고", shift: 180, isInv: false, initInv: 0 }, { row: 25, item: "선삭완료 재고 (수식)", shift: null, isInv: true, initInv: 0 }, { row: 26, item: "드릴, 보링 실적", shift: null, isInv: false, initInv: 0 }, { row: 27, item: "납품", shift: null, isInv: false, initInv: 0 }, { row: 28, item: "완성재고 (수식)", shift: null, isInv: true, initInv: 213 }] },
-            { name: "E52 조립", rows: [{ row: 29, item: "드릴완료 입고 (수식)", shift: 250, isInv: false, initInv: 0 }, { row: 30, item: "드릴완료 재고 (수식)", shift: null, isInv: true, initInv: 0 }, { row: 31, item: "조립 실적", shift: null, isInv: false, initInv: 0 }, { row: 32, item: "납품", shift: null, isInv: false, initInv: 0 }, { row: 33, item: "완성재고 (수식)", shift: null, isInv: true, initInv: 0 }] },
-            { name: "TQ43", rows: [{ row: 34, item: "드릴완료 입고", shift: null, isInv: false, initInv: 0 }, { row: 35, item: "보링측면 실적", shift: null, isInv: false, initInv: 0 }, { row: 36, item: "납품", shift: null, isInv: false, initInv: 0 }, { row: 37, item: "완성재고", shift: null, isInv: true, initInv: 13 }] },
-            { name: "HR6.0", rows: [{ row: 38, item: "드릴완료 입고", shift: null, isInv: false, initInv: 0 }, { row: 39, item: "보링측면 실적", shift: null, isInv: false, initInv: 0 }, { row: 40, item: "납품", shift: null, isInv: false, initInv: 0 }, { row: 41, item: "완성재고", shift: null, isInv: true, initInv: 75 }] }
-          ]
-        }
-      ],
-      decSeedWia: {
-        "위아생산|8|27": 3060,
-        "위아생산|28|18": 70,
-        "위아생산|28|19": 150,
-        "위아생산|28|20": 150,
-        "위아생산|28|23": 150,
-        "위아생산|28|24": 20,
-        "위아생산|29|26": 540
+      {
+            "name": "디와이씨",
+            "models": [
+                  {
+                        "name": "C1XX CASE",
+                        "rows": [
+                              {
+                                    "row": 9000,
+                                    "item": "생산계획",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 4,
+                                    "item": "소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 401,
+                                    "item": "소재 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 5,
+                                    "item": "소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 1460
+                              },
+                              {
+                                    "row": 10000,
+                                    "item": "선삭가공 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10001,
+                                    "item": "선삭 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10002,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 6,
+                                    "item": "보링구삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 402,
+                                    "item": "보링구삭 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 7,
+                                    "item": "보링구삭 완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 403,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 404,
+                                    "item": "검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 9,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 62
+                              },
+                              {
+                                    "row": 8,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  },
+                  {
+                        "name": "RAM 1500",
+                        "rows": [
+                              {
+                                    "row": 9001,
+                                    "item": "생산계획",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10,
+                                    "item": "소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 1001,
+                                    "item": "소재 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 11,
+                                    "item": "소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10003,
+                                    "item": "선삭가공 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10004,
+                                    "item": "선삭 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10005,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 12,
+                                    "item": "보링구삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 1002,
+                                    "item": "보링구삭 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 1003,
+                                    "item": "보링구삭 완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 1004,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 1005,
+                                    "item": "검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 14,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 669
+                              },
+                              {
+                                    "row": 13,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  },
+                  {
+                        "name": "C1XX SHAFT",
+                        "rows": [
+                              {
+                                    "row": 9002,
+                                    "item": "생산계획 (입력)",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 15,
+                                    "item": "소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 1501,
+                                    "item": "소재 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 16,
+                                    "item": "소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 17,
+                                    "item": "선삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 1502,
+                                    "item": "선삭 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 1503,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 18,
+                                    "item": "기어세퍼 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 1504,
+                                    "item": "기어세퍼 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 1505,
+                                    "item": "기어세퍼 완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 1506,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 1507,
+                                    "item": "검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 20,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 19,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  },
+                  {
+                        "name": "E2 SHAFT",
+                        "rows": [
+                              {
+                                    "row": 9003,
+                                    "item": "생산계획 (입력)",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 21,
+                                    "item": "소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2101,
+                                    "item": "소재 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2102,
+                                    "item": "소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2103,
+                                    "item": "선삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 2104,
+                                    "item": "선삭 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2105,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 22,
+                                    "item": "기어세퍼 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 2106,
+                                    "item": "기어세퍼 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2107,
+                                    "item": "기어세퍼 완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2108,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2109,
+                                    "item": "검사불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 24,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 23,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  },
+                  {
+                        "name": "XC60",
+                        "rows": [
+                              {
+                                    "row": 9004,
+                                    "item": "생산계획 (입력)",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2401,
+                                    "item": "소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2402,
+                                    "item": "소재 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2403,
+                                    "item": "소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2404,
+                                    "item": "선삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 2405,
+                                    "item": "선삭불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2406,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2407,
+                                    "item": "보링구삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 2408,
+                                    "item": "보링구삭 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2409,
+                                    "item": "보링구삭 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10006,
+                                    "item": "발란싱 검사실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10007,
+                                    "item": "발란싱 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10008,
+                                    "item": "발란싱완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2410,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2411,
+                                    "item": "검사불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2412,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2413,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  }
+            ]
+      },
+      {
+            "name": "이튼생산",
+            "models": [
+                  {
+                        "name": "HR PE",
+                        "rows": [
+                              {
+                                    "row": 9000,
+                                    "item": "생산계획 (입력)",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 4,
+                                    "item": "원소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 5,
+                                    "item": "원소재불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 6,
+                                    "item": "원소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 233
+                              },
+                              {
+                                    "row": 7,
+                                    "item": "선삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 8,
+                                    "item": "선삭불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 9,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 122
+                              },
+                              {
+                                    "row": 10,
+                                    "item": "드릴 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 11,
+                                    "item": "드릴불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 12,
+                                    "item": "드릴완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 480
+                              },
+                              {
+                                    "row": 13,
+                                    "item": "보링측면 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 14,
+                                    "item": "보링측면 불량실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 101,
+                                    "item": "보링측면 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 102,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 103,
+                                    "item": "검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 16,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 866
+                              },
+                              {
+                                    "row": 15,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  },
+                  {
+                        "name": "PU",
+                        "rows": [
+                              {
+                                    "row": 9001,
+                                    "item": "생산계획 (입력)",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 18,
+                                    "item": "원소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 19,
+                                    "item": "원소재불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 20,
+                                    "item": "원소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 295
+                              },
+                              {
+                                    "row": 21,
+                                    "item": "선삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 22,
+                                    "item": "선삭불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 23,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 554
+                              },
+                              {
+                                    "row": 24,
+                                    "item": "드릴 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 25,
+                                    "item": "드릴불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 26,
+                                    "item": "드릴완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 574
+                              },
+                              {
+                                    "row": 27,
+                                    "item": "보링측면 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 28,
+                                    "item": "보링측면 불량실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 201,
+                                    "item": "보링측면 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 202,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 203,
+                                    "item": "검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 30,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 121
+                              },
+                              {
+                                    "row": 29,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  },
+                  {
+                        "name": "M&M",
+                        "rows": [
+                              {
+                                    "row": 9002,
+                                    "item": "생산계획 (입력)",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 32,
+                                    "item": "원소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 33,
+                                    "item": "원소재불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 34,
+                                    "item": "원소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 35,
+                                    "item": "선삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 36,
+                                    "item": "선삭불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 37,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 38,
+                                    "item": "드릴 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 39,
+                                    "item": "드릴불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 40,
+                                    "item": "드릴완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 41,
+                                    "item": "보링측면 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 42,
+                                    "item": "보링측면 불량실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 301,
+                                    "item": "보링측면 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 302,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 303,
+                                    "item": "검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 44,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 43,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  },
+                  {
+                        "name": "SK81",
+                        "rows": [
+                              {
+                                    "row": 9003,
+                                    "item": "생산계획 (입력)",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 46,
+                                    "item": "원소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 47,
+                                    "item": "원소재불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 48,
+                                    "item": "원소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 259
+                              },
+                              {
+                                    "row": 49,
+                                    "item": "선삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 50,
+                                    "item": "선삭불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 51,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 218
+                              },
+                              {
+                                    "row": 52,
+                                    "item": "드릴 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 53,
+                                    "item": "드릴불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 54,
+                                    "item": "드릴완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 243
+                              },
+                              {
+                                    "row": 55,
+                                    "item": "보링측면 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 56,
+                                    "item": "보링측면 불량실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 401,
+                                    "item": "보링측면 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 402,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 403,
+                                    "item": "검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 58,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 145
+                              },
+                              {
+                                    "row": 57,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  },
+                  {
+                        "name": "Q100",
+                        "rows": [
+                              {
+                                    "row": 9004,
+                                    "item": "생산계획 (입력)",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 60,
+                                    "item": "원소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 61,
+                                    "item": "원소재불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 62,
+                                    "item": "원소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 47
+                              },
+                              {
+                                    "row": 63,
+                                    "item": "선삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 64,
+                                    "item": "선삭불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 65,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 66,
+                                    "item": "드릴 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 67,
+                                    "item": "드릴불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 68,
+                                    "item": "드릴완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 69,
+                                    "item": "보링측면 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 70,
+                                    "item": "보링측면 불량실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 501,
+                                    "item": "보링측면 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 502,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 503,
+                                    "item": "검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 72,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 395
+                              },
+                              {
+                                    "row": 71,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  },
+                  {
+                        "name": "Q200",
+                        "rows": [
+                              {
+                                    "row": 9005,
+                                    "item": "생산계획 (입력)",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 74,
+                                    "item": "원소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 75,
+                                    "item": "원소재불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 76,
+                                    "item": "원소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 77,
+                                    "item": "선삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 78,
+                                    "item": "선삭불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 79,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 80,
+                                    "item": "드릴 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 81,
+                                    "item": "드릴불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 82,
+                                    "item": "드릴완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 83,
+                                    "item": "보링측면 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 84,
+                                    "item": "보링측면 불량실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 601,
+                                    "item": "보링측면 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 602,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 603,
+                                    "item": "검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 86,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 369
+                              },
+                              {
+                                    "row": 85,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  },
+                  {
+                        "name": "K7",
+                        "rows": [
+                              {
+                                    "row": 9006,
+                                    "item": "생산계획 (입력)",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 88,
+                                    "item": "원소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 89,
+                                    "item": "원소재불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 90,
+                                    "item": "원소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 6
+                              },
+                              {
+                                    "row": 91,
+                                    "item": "선삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 92,
+                                    "item": "선삭불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 93,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 168
+                              },
+                              {
+                                    "row": 94,
+                                    "item": "드릴 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 95,
+                                    "item": "드릴불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 96,
+                                    "item": "드릴완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 231
+                              },
+                              {
+                                    "row": 97,
+                                    "item": "보링측면 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 98,
+                                    "item": "보링측면 불량실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 701,
+                                    "item": "보링측면 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 702,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 703,
+                                    "item": "검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 100,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 908
+                              },
+                              {
+                                    "row": 99,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  },
+                  {
+                        "name": "LU2 RH",
+                        "rows": [
+                              {
+                                    "row": 9007,
+                                    "item": "생산계획 (입력)",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 102,
+                                    "item": "원소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 103,
+                                    "item": "원소재불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 104,
+                                    "item": "원소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 196
+                              },
+                              {
+                                    "row": 105,
+                                    "item": "선삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 106,
+                                    "item": "선삭불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 107,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 22
+                              },
+                              {
+                                    "row": 108,
+                                    "item": "드릴 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 109,
+                                    "item": "드릴불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 110,
+                                    "item": "드릴완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 139
+                              },
+                              {
+                                    "row": 114,
+                                    "item": "보링측면 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 115,
+                                    "item": "보링측면 불량실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 801,
+                                    "item": "보링측면 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 802,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 803,
+                                    "item": "검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 117,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 116,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  },
+                  {
+                        "name": "LU2 LH",
+                        "rows": [
+                              {
+                                    "row": 9008,
+                                    "item": "생산계획 (입력)",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 119,
+                                    "item": "원소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 120,
+                                    "item": "원소재불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 121,
+                                    "item": "원소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 122,
+                                    "item": "선삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 123,
+                                    "item": "선삭불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 124,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 125,
+                                    "item": "드릴 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 126,
+                                    "item": "드릴불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 127,
+                                    "item": "드릴완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 3
+                              },
+                              {
+                                    "row": 131,
+                                    "item": "보링측면 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 132,
+                                    "item": "보링측면 불량실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 901,
+                                    "item": "보링측면 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 902,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 903,
+                                    "item": "검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 134,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 133,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  }
+            ]
+      },
+      {
+            "name": "구보다",
+            "models": [
+                  {
+                        "name": "E41G 가공",
+                        "rows": [
+                              {
+                                    "row": 9000,
+                                    "item": "생산계획 (입력)",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 4,
+                                    "item": "선삭소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 401,
+                                    "item": "선삭불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 5,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 100
+                              },
+                              {
+                                    "row": 6,
+                                    "item": "드릴보링 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 402,
+                                    "item": "드릴보링 불량실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 403,
+                                    "item": "드릴보링완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 404,
+                                    "item": "키홈 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 405,
+                                    "item": "키홈 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 8,
+                                    "item": "키홈완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 118
+                              },
+                              {
+                                    "row": 10000,
+                                    "item": "조립공정 출고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  },
+                  {
+                        "name": "E41G 조립",
+                        "rows": [
+                              {
+                                    "row": 9001,
+                                    "item": "E41G 생산계획",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 9,
+                                    "item": "E41G 키홈완성 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10,
+                                    "item": "E41G 키홈완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 11,
+                                    "item": "E41G 조립실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 1201,
+                                    "item": "E41G 조립불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 13,
+                                    "item": "E41G 조립완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 58
+                              },
+                              {
+                                    "row": 12,
+                                    "item": "E41G 납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10004,
+                                    "item": "F38 생산계획",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 1202,
+                                    "item": "F38A 키홈완성 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 1203,
+                                    "item": "F38A 키홈완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 1204,
+                                    "item": "F38A 조립실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 1205,
+                                    "item": "F38A 조립불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 1206,
+                                    "item": "F38A 조립완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 1207,
+                                    "item": "F38A 납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  },
+                  {
+                        "name": "F39 가공",
+                        "rows": [
+                              {
+                                    "row": 9002,
+                                    "item": "생산계획",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 14,
+                                    "item": "선삭소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 10002,
+                                    "item": "선삭불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 15,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 300,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 16,
+                                    "item": "드릴보링 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 17,
+                                    "item": "드릴보링 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 18,
+                                    "item": "드릴보링완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 327,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 10001,
+                                    "item": "조립공정 출고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  },
+                  {
+                        "name": "F39 조립",
+                        "rows": [
+                              {
+                                    "row": 9003,
+                                    "item": "생산계획",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 19,
+                                    "item": "드릴완성 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 20,
+                                    "item": "드릴완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 300,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 10003,
+                                    "item": "조립 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 21,
+                                    "item": "조립 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 22,
+                                    "item": "조립완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 23,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              }
+                        ]
+                  }
+            ]
+      },
+      {
+            "name": "부산주공",
+            "models": [
+                  {
+                        "name": "FWD 완성",
+                        "rows": [
+                              {
+                                    "row": 10006,
+                                    "item": "생산계획",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10007,
+                                    "item": "소재입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 10008,
+                                    "item": "소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 1217,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 10009,
+                                    "item": "선삭 가공 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 10010,
+                                    "item": "선삭가공 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 10011,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 10012,
+                                    "item": "보링구삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 422,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 10020,
+                                    "item": "보링구삭 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10021,
+                                    "item": "보링구삭 완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10022,
+                                    "item": "발란싱 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10023,
+                                    "item": "발란싱 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10024,
+                                    "item": "발란싱완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10033,
+                                    "item": "세척 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10025,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10034,
+                                    "item": "세척검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10035,
+                                    "item": "세척완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10029,
+                                    "item": "검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10026,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10028,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  },
+                  {
+                        "name": "AWD 완성",
+                        "rows": [
+                              {
+                                    "row": 3700,
+                                    "item": "생산계획",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 37,
+                                    "item": "소재입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 38,
+                                    "item": "소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 1337
+                              },
+                              {
+                                    "row": 39,
+                                    "item": "선삭 가공 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 3701,
+                                    "item": "선삭가공 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 3702,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 40,
+                                    "item": "보링구삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 3703,
+                                    "item": "보링구삭 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 3704,
+                                    "item": "보링구삭 완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10030,
+                                    "item": "호빙가공 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10031,
+                                    "item": "호빙불량 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10032,
+                                    "item": "호빙완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 3705,
+                                    "item": "발란싱 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 3706,
+                                    "item": "발란싱 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 3707,
+                                    "item": "발란싱완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10036,
+                                    "item": "세척검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10037,
+                                    "item": "세척검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 10038,
+                                    "item": "세척완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "isPlan": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 3708,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 3709,
+                                    "item": "검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 42,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 890
+                              },
+                              {
+                                    "row": 41,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  }
+            ]
+      },
+      {
+            "name": "시그너스",
+            "models": [
+                  {
+                        "name": "SX2 완성",
+                        "rows": [
+                              {
+                                    "row": 2500,
+                                    "item": "생산계획",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "isPlan": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 25,
+                                    "item": "소재 입고",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2501,
+                                    "item": "소재 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 26,
+                                    "item": "소재 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 341
+                              },
+                              {
+                                    "row": 27,
+                                    "item": "선삭가공 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 2502,
+                                    "item": "선삭 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2503,
+                                    "item": "선삭완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 28,
+                                    "item": "보링구삭 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0,
+                                    "isPlan": false
+                              },
+                              {
+                                    "row": 2504,
+                                    "item": "보링구삭 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2505,
+                                    "item": "보링구삭 완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2506,
+                                    "item": "검사 실적",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 2507,
+                                    "item": "검사 불량",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              },
+                              {
+                                    "row": 30,
+                                    "item": "최종완성 재고",
+                                    "shift": null,
+                                    "isInv": true,
+                                    "initInv": 765
+                              },
+                              {
+                                    "row": 29,
+                                    "item": "납품",
+                                    "shift": null,
+                                    "isInv": false,
+                                    "initInv": 0
+                              }
+                        ]
+                  }
+            ]
       }
+],
+      defaultValues: {
+      "2026-12|시그너스|10000|3": 140,
+      "2026-12|시그너스|10000|4": 140,
+      "2026-12|시그너스|10000|5": 140,
+      "2026-12|시그너스|10000|7": 140,
+      "2026-12|시그너스|10000|8": 140,
+      "2026-12|시그너스|10000|9": 140,
+      "2026-12|시그너스|10000|10": 140,
+      "2026-12|시그너스|10000|11": 140,
+      "2026-12|시그너스|10000|12": 140,
+      "2026-12|시그너스|10000|14": 140,
+      "2026-12|시그너스|10000|15": 140,
+      "2026-12|시그너스|10000|16": 140,
+      "2026-12|시그너스|10000|17": 140,
+      "2026-12|시그너스|10000|18": 140,
+      "2026-12|시그너스|10000|19": 140,
+      "2026-12|시그너스|10000|21": 70,
+      "2026-12|시그너스|10000|22": 70,
+      "2026-12|시그너스|10000|23": 70,
+      "2026-12|시그너스|10000|24": 70,
+      "2026-12|시그너스|10000|25": 70,
+      "2026-12|시그너스|10000|26": 70,
+      "2026-12|시그너스|10000|28": 70,
+      "2026-12|시그너스|10000|29": 70,
+      "2026-12|시그너스|10000|30": 70,
+      "2026-12|시그너스|10005|3": 69,
+      "2026-12|시그너스|10005|4": 130,
+      "2026-12|시그너스|10005|5": 144,
+      "2026-12|시그너스|10005|7": 144,
+      "2026-12|시그너스|10005|8": 138,
+      "2026-12|시그너스|10005|9": 148,
+      "2026-12|시그너스|10005|10": 148,
+      "2026-12|시그너스|10005|11": 148,
+      "2026-12|시그너스|10005|12": 150,
+      "2026-12|시그너스|10005|14": 146,
+      "2026-12|시그너스|10005|15": 146,
+      "2026-12|시그너스|10005|16": 150,
+      "2026-12|시그너스|10005|17": 148,
+      "2026-12|시그너스|10005|18": 148,
+      "2026-12|시그너스|10005|19": 150,
+      "2026-12|시그너스|10003|2": 55,
+      "2026-12|시그너스|10003|3": 211,
+      "2026-12|시그너스|10003|4": 176,
+      "2026-12|시그너스|10003|5": 190,
+      "2026-12|시그너스|10003|7": 102,
+      "2026-12|시그너스|10003|8": 200,
+      "2026-12|시그너스|10003|9": 209,
+      "2026-12|시그너스|10003|10": 170,
+      "2026-12|시그너스|10003|11": 215,
+      "2026-12|시그너스|10003|12": 103,
+      "2026-12|시그너스|10003|14": 102,
+      "2026-12|시그너스|10003|15": 209,
+      "2026-12|시그너스|10003|16": 209,
+      "2026-12|시그너스|10003|17": 212,
+      "2026-12|시그너스|10003|18": 212,
+      "2026-12|시그너스|10003|19": 212,
+      "2026-12|시그너스|10007|1": 0,
+      "2026-12|시그너스|10007|2": 0,
+      "2026-12|시그너스|10007|3": 0,
+      "2026-12|시그너스|10007|4": 92,
+      "2026-12|시그너스|10007|5": 140,
+      "2026-12|시그너스|10007|6": 0,
+      "2026-12|시그너스|10007|7": 140,
+      "2026-12|시그너스|10007|8": 143,
+      "2026-12|시그너스|10007|9": 140,
+      "2026-12|시그너스|10007|10": 147,
+      "2026-12|시그너스|10007|11": 152,
+      "2026-12|시그너스|10007|12": 169,
+      "2026-12|시그너스|10007|13": 0,
+      "2026-12|시그너스|10007|14": 114,
+      "2026-12|시그너스|10007|15": 143,
+      "2026-12|시그너스|10007|16": 0,
+      "2026-12|시그너스|10007|17": 0,
+      "2026-12|시그너스|10007|18": 0,
+      "2026-12|시그너스|10007|19": 0,
+      "2026-12|부산주공|10009|4": 94,
+      "2026-12|부산주공|10009|8": 114,
+      "2026-12|부산주공|10009|17": 170,
+      "2026-12|부산주공|10009|18": 238,
+      "2026-12|부산주공|10009|19": 238,
+      "2026-12|부산주공|10009|1": 116,
+      "2026-12|부산주공|10009|2": 116,
+      "2026-12|부산주공|10009|3": 113,
+      "2026-12|부산주공|10009|5": 196,
+      "2026-12|부산주공|10010|4": 96,
+      "2026-12|부산주공|10010|7": 98,
+      "2026-12|부산주공|10010|8": 112,
+      "2026-12|부산주공|10010|9": 98,
+      "2026-12|부산주공|10010|10": 189,
+      "2026-12|부산주공|10010|11": 92,
+      "2026-12|부산주공|10010|14": 45,
+      "2026-12|부산주공|10010|17": 91,
+      "2026-12|부산주공|10010|18": 195,
+      "2026-12|부산주공|10010|19": 135,
+      "2026-12|부산주공|10014|1": 470,
+      "2026-12|부산주공|10014|2": 470,
+      "2026-12|부산주공|10014|3": 470,
+      "2026-12|부산주공|10014|4": 470,
+      "2026-12|부산주공|10014|5": 470,
+      "2026-12|부산주공|10014|7": 470,
+      "2026-12|부산주공|10014|8": 470,
+      "2026-12|부산주공|10014|9": 470,
+      "2026-12|부산주공|10014|10": 470,
+      "2026-12|부산주공|10014|11": 470,
+      "2026-12|부산주공|10014|12": 470,
+      "2026-12|부산주공|10014|14": 470,
+      "2026-12|부산주공|10014|15": 470,
+      "2026-12|부산주공|10014|16": 470,
+      "2026-12|부산주공|10014|17": 470,
+      "2026-12|부산주공|10014|18": 470,
+      "2026-12|부산주공|10014|19": 470,
+      "2026-12|부산주공|10014|21": 470,
+      "2026-12|부산주공|10014|22": 470,
+      "2026-12|부산주공|10014|23": 470,
+      "2026-12|부산주공|10014|24": 470,
+      "2026-12|부산주공|10014|25": 470,
+      "2026-12|부산주공|10014|26": 470,
+      "2026-12|부산주공|10014|28": 470,
+      "2026-12|부산주공|10014|29": 470,
+      "2026-12|부산주공|10014|30": 470,
+      "2026-12|부산주공|10014|31": 470,
+      "2026-12|부산주공|10016|1": 508,
+      "2026-12|부산주공|10016|2": 530,
+      "2026-12|부산주공|10016|3": 531,
+      "2026-12|부산주공|10016|4": 491,
+      "2026-12|부산주공|10016|5": 513,
+      "2026-12|부산주공|10016|7": 314,
+      "2026-12|부산주공|10016|8": 522,
+      "2026-12|부산주공|10016|9": 538,
+      "2026-12|부산주공|10016|10": 536,
+      "2026-12|부산주공|10016|11": 516,
+      "2026-12|부산주공|10016|12": 537,
+      "2026-12|부산주공|10016|14": 547,
+      "2026-12|부산주공|10016|15": 356,
+      "2026-12|부산주공|10016|16": 565,
+      "2026-12|부산주공|10016|17": 537,
+      "2026-12|부산주공|10016|18": 571,
+      "2026-12|부산주공|10016|19": 180,
+      "2026-12|부산주공|10016|21": 470,
+      "2026-12|부산주공|10016|22": 470,
+      "2026-12|부산주공|10016|23": 470,
+      "2026-12|부산주공|10016|24": 470,
+      "2026-12|부산주공|10016|25": 470,
+      "2026-12|부산주공|10016|26": 470,
+      "2026-12|부산주공|10016|28": 470,
+      "2026-12|부산주공|10016|29": 470,
+      "2026-12|부산주공|10016|30": 470,
+      "2026-12|부산주공|10016|31": 470,
+      "2026-12|부산주공|10017|1": 582,
+      "2026-12|부산주공|10017|2": 573,
+      "2026-12|부산주공|10017|3": 464,
+      "2026-12|부산주공|10017|4": 549,
+      "2026-12|부산주공|10017|5": 448,
+      "2026-12|부산주공|10017|7": 459,
+      "2026-12|부산주공|10017|8": 622,
+      "2026-12|부산주공|10017|9": 530,
+      "2026-12|부산주공|10017|10": 442,
+      "2026-12|부산주공|10017|11": 548,
+      "2026-12|부산주공|10017|12": 336,
+      "2026-12|부산주공|10017|14": 536,
+      "2026-12|부산주공|10017|15": 516,
+      "2026-12|부산주공|10017|16": 568,
+      "2026-12|부산주공|10017|17": 514,
+      "2026-12|부산주공|10017|18": 581,
+      "2026-12|부산주공|10017|19": 579,
+      "2026-12|구보다 (KUBOTA)|29|1": 100,
+      "2026-12|디와이씨 (DYC)|9001|1": 200,
+      "2026-12|디와이씨 (DYC)|9001|2": 200,
+      "2026-12|디와이씨 (DYC)|9001|3": 200,
+      "2026-12|디와이씨 (DYC)|9001|4": 200,
+      "2026-12|디와이씨 (DYC)|9001|5": 200,
+      "2026-12|디와이씨 (DYC)|9001|7": 200,
+      "2026-12|디와이씨 (DYC)|9001|8": 200,
+      "2026-12|디와이씨 (DYC)|9001|9": 200,
+      "2026-12|디와이씨 (DYC)|9001|10": 200,
+      "2026-12|디와이씨 (DYC)|9001|11": 200,
+      "2026-12|디와이씨 (DYC)|9001|12": 200,
+      "2026-12|디와이씨 (DYC)|9001|14": 200,
+      "2026-12|디와이씨 (DYC)|9001|15": 200,
+      "2026-12|디와이씨 (DYC)|9001|16": 200,
+      "2026-12|디와이씨 (DYC)|9001|17": 200,
+      "2026-12|디와이씨 (DYC)|9001|18": 200,
+      "2026-12|디와이씨 (DYC)|9001|19": 200,
+      "2026-12|디와이씨 (DYC)|9001|21": 200,
+      "2026-12|디와이씨 (DYC)|9001|22": 200,
+      "2026-12|디와이씨 (DYC)|9001|23": 200,
+      "2026-12|디와이씨 (DYC)|9001|24": 200,
+      "2026-12|디와이씨 (DYC)|9001|25": 200,
+      "2026-12|디와이씨 (DYC)|9001|26": 200,
+      "2026-12|디와이씨 (DYC)|9001|28": 200,
+      "2026-12|디와이씨 (DYC)|9001|29": 200,
+      "2026-12|디와이씨 (DYC)|9001|30": 200,
+      "2026-12|디와이씨 (DYC)|12|1": 150,
+      "2026-12|디와이씨 (DYC)|12|2": 239,
+      "2026-12|디와이씨 (DYC)|12|3": 210,
+      "2026-12|디와이씨 (DYC)|12|4": 210,
+      "2026-12|디와이씨 (DYC)|12|5": 216,
+      "2026-12|디와이씨 (DYC)|12|7": 213,
+      "2026-12|디와이씨 (DYC)|12|8": 63,
+      "2026-12|디와이씨 (DYC)|12|9": 66,
+      "2026-12|디와이씨 (DYC)|12|10": 182,
+      "2026-12|디와이씨 (DYC)|12|11": 207,
+      "2026-12|디와이씨 (DYC)|12|12": 181,
+      "2026-12|디와이씨 (DYC)|12|14": 220,
+      "2026-12|디와이씨 (DYC)|12|15": 267,
+      "2026-12|디와이씨 (DYC)|12|16": 226,
+      "2026-12|디와이씨 (DYC)|12|17": 146,
+      "2026-12|디와이씨 (DYC)|12|18": 213,
+      "2026-12|디와이씨 (DYC)|12|19": 277,
+      "2026-12|디와이씨 (DYC)|12|21": 131,
+      "2026-12|디와이씨 (DYC)|12|22": 135,
+      "2026-12|디와이씨 (DYC)|13|1": 0,
+      "2026-12|디와이씨 (DYC)|13|2": 0,
+      "2026-12|디와이씨 (DYC)|13|3": 384,
+      "2026-12|디와이씨 (DYC)|13|4": 0,
+      "2026-12|디와이씨 (DYC)|13|5": 0,
+      "2026-12|디와이씨 (DYC)|13|6": 0,
+      "2026-12|디와이씨 (DYC)|13|7": 0,
+      "2026-12|디와이씨 (DYC)|13|8": 0,
+      "2026-12|디와이씨 (DYC)|13|9": 0,
+      "2026-12|디와이씨 (DYC)|13|10": 1152,
+      "2026-12|디와이씨 (DYC)|13|11": 0,
+      "2026-12|디와이씨 (DYC)|13|12": 0,
+      "2026-12|디와이씨 (DYC)|13|13": 0,
+      "2026-12|디와이씨 (DYC)|13|14": 0,
+      "2026-12|디와이씨 (DYC)|13|15": 0,
+      "2026-12|디와이씨 (DYC)|13|16": 0,
+      "2026-12|디와이씨 (DYC)|13|17": 0,
+      "2026-12|디와이씨 (DYC)|13|18": 1536,
+      "2026-12|디와이씨 (DYC)|13|19": 0,
+      "2026-12|디와이씨 (DYC)|13|20": 0,
+      "2026-12|디와이씨 (DYC)|13|21": 0,
+      "2026-12|디와이씨 (DYC)|10000|1": 80,
+      "2026-12|디와이씨 (DYC)|10000|2": 80,
+      "2026-12|디와이씨 (DYC)|10000|3": 80,
+      "2026-12|디와이씨 (DYC)|10000|4": 80,
+      "2026-12|디와이씨 (DYC)|10000|7": 80,
+      "2026-12|디와이씨 (DYC)|10000|8": 80,
+      "2026-12|디와이씨 (DYC)|10000|9": 80,
+      "2026-12|디와이씨 (DYC)|10000|10": 80,
+      "2026-12|디와이씨 (DYC)|10000|11": 80,
+      "2026-12|디와이씨 (DYC)|10000|14": 160,
+      "2026-12|디와이씨 (DYC)|10000|15": 160,
+      "2026-12|디와이씨 (DYC)|10000|16": 160,
+      "2026-12|디와이씨 (DYC)|10000|17": 160,
+      "2026-12|디와이씨 (DYC)|10000|18": 160,
+      "2026-12|디와이씨 (DYC)|10000|19": 160,
+      "2026-12|디와이씨 (DYC)|10000|21": 160,
+      "2026-12|디와이씨 (DYC)|10000|22": 160,
+      "2026-12|디와이씨 (DYC)|10000|23": 160,
+      "2026-12|디와이씨 (DYC)|10000|24": 160,
+      "2026-12|디와이씨 (DYC)|10000|25": 80,
+      "2026-12|디와이씨 (DYC)|10000|28": 80,
+      "2026-12|디와이씨 (DYC)|10000|29": 80,
+      "2026-12|디와이씨 (DYC)|10000|30": 80,
+      "2026-12|디와이씨 (DYC)|10003|1": 154,
+      "2026-12|디와이씨 (DYC)|10003|2": 154,
+      "2026-12|디와이씨 (DYC)|10003|3": 159,
+      "2026-12|디와이씨 (DYC)|10003|4": 176,
+      "2026-12|디와이씨 (DYC)|10003|5": 88,
+      "2026-12|디와이씨 (DYC)|10003|7": 170,
+      "2026-12|디와이씨 (DYC)|10003|8": 169,
+      "2026-12|디와이씨 (DYC)|10003|9": 162,
+      "2026-12|디와이씨 (DYC)|10003|10": 166,
+      "2026-12|디와이씨 (DYC)|10003|11": 80,
+      "2026-12|디와이씨 (DYC)|10003|12": 175,
+      "2026-12|디와이씨 (DYC)|10003|14": 73,
+      "2026-12|디와이씨 (DYC)|10003|15": 171,
+      "2026-12|디와이씨 (DYC)|10003|16": 132,
+      "2026-12|디와이씨 (DYC)|10003|17": 174,
+      "2026-12|디와이씨 (DYC)|10003|18": 166,
+      "2026-12|디와이씨 (DYC)|10003|19": 179,
+      "2026-12|디와이씨 (DYC)|10003|21": 140,
+      "2026-12|디와이씨 (DYC)|10003|22": 182,
+      "2026-12|디와이씨 (DYC)|10007|1": 100,
+      "2026-12|디와이씨 (DYC)|10007|2": 203,
+      "2026-12|디와이씨 (DYC)|10007|3": 203,
+      "2026-12|디와이씨 (DYC)|10007|4": 187,
+      "2026-12|디와이씨 (DYC)|10007|5": 187,
+      "2026-12|디와이씨 (DYC)|10007|7": 202,
+      "2026-12|디와이씨 (DYC)|10007|8": 205,
+      "2026-12|디와이씨 (DYC)|10007|9": 132,
+      "2026-12|디와이씨 (DYC)|10007|10": 205,
+      "2026-12|디와이씨 (DYC)|10007|11": 207,
+      "2026-12|디와이씨 (DYC)|10007|12": 190,
+      "2026-12|디와이씨 (DYC)|10007|14": 104,
+      "2026-12|디와이씨 (DYC)|10007|15": 207,
+      "2026-12|디와이씨 (DYC)|10007|16": 103,
+      "2026-12|디와이씨 (DYC)|10007|17": 104,
+      "2026-12|디와이씨 (DYC)|10007|18": 211,
+      "2026-12|디와이씨 (DYC)|10007|19": 108,
+      "2026-12|디와이씨 (DYC)|10007|21": 105,
+      "2026-12|디와이씨 (DYC)|10001|7": 1000,
+      "2026-12|디와이씨 (DYC)|10001|12": 1000
+},
+      defaultInitInvs: {
+      "2026-12|디와이씨 (DYC)|5": 0,
+      "2026-12|디와이씨 (DYC)|14": 548,
+      "2026-12|디와이씨 (DYC)|11": 3000,
+      "2026-12|디와이씨 (DYC)|10002": 224,
+      "2026-12|디와이씨 (DYC)|10005": 633,
+      "2026-12|시그너스|10002": 3000,
+      "2026-12|시그너스|10004": 197,
+      "2026-12|시그너스|10006": 15,
+      "2026-12|부산주공|10008": 3734,
+      "2026-12|부산주공|10012": 0,
+      "2026-12|디와이씨 (DYC)|10011": 400,
+      "2026-12|디와이씨 (DYC)|10017": 1000,
+      "2026-12|이튼생산|6": 0,
+      "2026-12|이튼생산|9": 0,
+      "2026-12|이튼생산|12": 0,
+      "2026-12|이튼생산|20": 0,
+      "2026-12|이튼생산|23": 0,
+      "2026-12|이튼생산|26": 0,
+      "2026-12|이튼생산|30": 0,
+      "2026-12|이튼생산|48": 0,
+      "2026-12|이튼생산|51": 0,
+      "2026-12|이튼생산|54": 0,
+      "2026-12|이튼생산|58": 0,
+      "2026-12|이튼생산|62": 0,
+      "2026-12|이튼생산|72": 0,
+      "2026-12|이튼생산|86": 0,
+      "2026-12|이튼생산|90": 0,
+      "2026-12|이튼생산|93": 0,
+      "2026-12|이튼생산|96": 0,
+      "2026-12|이튼생산|100": 0,
+      "2026-12|이튼생산|104": 0,
+      "2026-12|이튼생산|107": 0,
+      "2026-12|이튼생산|110": 0,
+      "2026-12|이튼생산|127": 0,
+      "2026-12|디와이씨|5": 0,
+      "2026-12|디와이씨|14": 0,
+      "2026-12|구보다|5": 0,
+      "2026-12|구보다|8": 0,
+      "2026-12|구보다|13": 0,
+      "2026-12|구보다|15": 0,
+      "2026-12|구보다|18": 0,
+      "2026-12|구보다|20": 0,
+      "2027-01|이튼생산|6": 0,
+      "2027-01|이튼생산|9": 0,
+      "2027-01|이튼생산|12": 0,
+      "2027-01|이튼생산|101": 0,
+      "2027-01|이튼생산|16": 0,
+      "2027-01|이튼생산|20": 0,
+      "2027-01|이튼생산|23": 0,
+      "2027-01|이튼생산|26": 0,
+      "2027-01|이튼생산|201": 0,
+      "2027-01|이튼생산|30": 0,
+      "2027-01|이튼생산|34": 0,
+      "2027-01|이튼생산|37": 0,
+      "2027-01|이튼생산|40": 0,
+      "2027-01|이튼생산|301": 0,
+      "2027-01|이튼생산|44": 0,
+      "2027-01|이튼생산|48": 0,
+      "2027-01|이튼생산|51": 0,
+      "2027-01|이튼생산|54": 0,
+      "2027-01|이튼생산|401": 0,
+      "2027-01|이튼생산|58": 0,
+      "2027-01|이튼생산|62": 0,
+      "2027-01|이튼생산|65": 0,
+      "2027-01|이튼생산|68": 0,
+      "2027-01|이튼생산|501": 0,
+      "2027-01|이튼생산|72": 0,
+      "2027-01|이튼생산|76": 0,
+      "2027-01|이튼생산|79": 0,
+      "2027-01|이튼생산|82": 0,
+      "2027-01|이튼생산|601": 0,
+      "2027-01|이튼생산|86": 0,
+      "2027-01|이튼생산|90": 0,
+      "2027-01|이튼생산|93": 0,
+      "2027-01|이튼생산|96": 0,
+      "2027-01|이튼생산|701": 0,
+      "2027-01|이튼생산|100": 0,
+      "2027-01|이튼생산|104": 0,
+      "2027-01|이튼생산|107": 0,
+      "2027-01|이튼생산|110": 0,
+      "2027-01|이튼생산|801": 0,
+      "2027-01|이튼생산|117": 0,
+      "2027-01|이튼생산|121": 0,
+      "2027-01|이튼생산|124": 0,
+      "2027-01|이튼생산|127": 0,
+      "2027-01|이튼생산|901": 0,
+      "2027-01|이튼생산|134": 0,
+      "2027-01|부산주공|10008": 0,
+      "2027-01|부산주공|10011": 0,
+      "2027-01|부산주공|10021": 0,
+      "2027-01|부산주공|10024": 0,
+      "2027-01|부산주공|10026": 0,
+      "2027-01|부산주공|38": 0,
+      "2027-01|부산주공|3702": 0,
+      "2027-01|부산주공|3704": 0,
+      "2027-01|부산주공|10032": 0,
+      "2027-01|부산주공|3707": 0,
+      "2027-01|부산주공|42": 0,
+      "2027-01|시그너스|26": 0,
+      "2027-01|시그너스|2503": 0,
+      "2027-01|시그너스|2505": 0,
+      "2027-01|시그너스|30": 0,
+      "2027-01|구보다|5": 0,
+      "2027-01|구보다|403": 0,
+      "2027-01|구보다|8": 0,
+      "2027-01|구보다|10": 0,
+      "2027-01|구보다|13": 0,
+      "2027-01|구보다|1203": 0,
+      "2027-01|구보다|1206": 0,
+      "2027-01|구보다|15": 0,
+      "2027-01|구보다|18": 0,
+      "2027-01|구보다|20": 0,
+      "2027-01|구보다|22": 0,
+      "2027-01|디와이씨|5": 0,
+      "2027-01|디와이씨|10002": 0,
+      "2027-01|디와이씨|7": 0,
+      "2027-01|디와이씨|9": 0,
+      "2027-01|디와이씨|11": 0,
+      "2027-01|디와이씨|10005": 0,
+      "2027-01|디와이씨|1003": 0,
+      "2027-01|디와이씨|14": 0,
+      "2027-01|디와이씨|16": 0,
+      "2027-01|디와이씨|1503": 0,
+      "2027-01|디와이씨|1505": 0,
+      "2027-01|디와이씨|20": 0,
+      "2027-01|디와이씨|2102": 0,
+      "2027-01|디와이씨|2105": 0,
+      "2027-01|디와이씨|2107": 0,
+      "2027-01|디와이씨|24": 0,
+      "2027-01|디와이씨|2403": 0,
+      "2027-01|디와이씨|2406": 0,
+      "2027-01|디와이씨|2409": 0,
+      "2027-01|디와이씨|10008": 0,
+      "2027-01|디와이씨|2412": 0
+},
+      decSeedWia: {}
     };
 
     const WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
     const STORAGE_KEY = 'prod_plan_monthly_v1';
-    const MODELS_STORAGE_KEY = 'prod_plan_models_v9';
+    const MODELS_STORAGE_KEY = 'prod_plan_models_v10_backup';
     const DEFAULT_TEMPLATES_SNAPSHOT = JSON.parse(JSON.stringify(DATA.templates));
 
     let state = {
-      month: '2026-12',
+      month: '2027-01',
       activeTab: 'overview',
-      values: {},
-      initInvs: {}
+      values: JSON.parse(JSON.stringify(DATA.defaultValues || {})),
+      initInvs: JSON.parse(JSON.stringify(DATA.defaultInitInvs || {}))
     };
 
     try {
